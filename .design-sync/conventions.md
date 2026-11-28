@@ -67,7 +67,7 @@ For your own glue use the tokens, never raw colours: `var(--mhmui-text)`,
   `RowSelect`), `mhmui-table__primary` (the row's name cell, a `th scope="row"`),
   `mhmui-table__num` (end-aligned numbers), `mhmui-table__break` (one long
   unbroken value -- e-mail, URL, IBAN -- that may break so the table need not
-  scroll; 10em floor). With `layout="stack"` give every
+  scroll; 10em floor; never on a `mhmui-table__num` cell). With `layout="stack"` give every
   other cell a `data-label`. Sortable headers are `SortHeader` + `nextSort`.
 - Headings: the page `h1` is WordPress'. Use `PageHeader level={ 1 }` only as
   a page's first block; inside a page use the default `h2`/`h3`.

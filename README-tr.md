@@ -1143,9 +1143,10 @@ ondalık sayıda (farklı yazılır) hâlâ ayrışabilirler.
   hücrenin en dar genişliğini yalnız `overflow-wrap: anywhere` düşürür
   (`break-word` düşürmez); sıradan veride 360px'te kısa e-postaları üç-dört
   satıra bölerken tablo yine kayıyordu. Sınıfı böyle değerleri taşıyan
-  sütuna koyun; ada, tutara, durum rozetine değil.
-- Taban, değerlerin hepsi kısa olsa da geçerlidir: sütun en az `10em`
-  genişliktedir. Yığılmış kartta yığılmış hücrenin `min-width: 0` kuralı
+  sütuna koyun; ada, tutara, durum rozetine değil (yığılmış kartta sayı hücresinin `overflow-wrap: normal` kuralı kazanır, uzun değer kartı taşırır).
+- Taban, değerlerin hepsi kısa olsa da geçerlidir: sütun en az `10em` artı
+  hücre dolgusu genişliktedir (13px'te 154px) ve boş alandan daha büyük pay
+  alır (ölçüldü: 900px'te 108px'ten 206px'e). Yığılmış kartta yığılmış hücrenin `min-width: 0` kuralı
   kazanır (sınıf `:where( .mhmui-table ) .mhmui-table__break`), kart `10em`'de
   tutulmaz.
 - Yükleyiciyle gelir. Sınıfı tüketici kendi hücrelerine ekler; işaretleme

@@ -1261,9 +1261,10 @@ as text (spelled differently).
   `overflow-wrap: anywhere` lowers a cell's narrowest width (`break-word`
   does not), and on ordinary data at 360px that split short e-mails into
   three or four lines while the table still scrolled. Put it on the column
-  that holds such values, not on names, figures or status pills.
+  that holds such values, not on names, figures or status pills (stacked, a number cell's `overflow-wrap: normal` wins and a long one overflows the card).
 - The floor also applies when every value is short: the column is at least
-  `10em` wide. In a stacked card the stacked cell's `min-width: 0` wins
+  `10em` plus the cell padding (154px at 13px), and it takes a larger share
+  of spare width (measured: 108px to 206px at 900px). In a stacked card the stacked cell's `min-width: 0` wins
   (the class is `:where( .mhmui-table ) .mhmui-table__break`), so a card is
   never held at `10em`.
 - Served by the loader. A consumer adds the class to its cells, so it shows

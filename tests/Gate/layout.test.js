@@ -1843,6 +1843,20 @@ describe( 'DataTable break cell (0.29.0)', () => {
 			rules( css ).filter( ( [ sel ] ) => sel.includes( 'mhmui-table__break' ) )
 		).toHaveLength( 1 );
 	} );
+
+	// At (0,1,0) the class loses to the base `.mhmui-table tbody td` (0,1,2):
+	// a min-width or overflow-wrap added there would silently disable it.
+	test( 'no unconditional table cell rule sets min-width or overflow-wrap', () => {
+		const cells = rules( css ).filter(
+			( [ sel, , at ] ) =>
+				at.length === 0 &&
+				/^\.mhmui-table (tbody |thead )?t[dh]$/.test( sel )
+		);
+		expect( cells.length ).toBeGreaterThan( 0 );
+		cells.forEach( ( [ , body ] ) =>
+			expect( body ).not.toMatch( /min-width|overflow-wrap/ )
+		);
+	} );
 } );
 
 /*
