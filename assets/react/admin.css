@@ -537,17 +537,32 @@
 .mhmui-pagination__status { color: var( --mhmui-text-muted ); font-variant-numeric: tabular-nums; }
 /* Footer variant: the table card's bottom bar (the approved list and detail designs) --
    inside the card, soft grey, top rule, range left / controls right. The
-   doubled class beats the `.mhmui-admin-page > * + .mhmui-pagination` margin. */
+   doubled class beats the `.mhmui-admin-page > * + .mhmui-pagination` margin.
+   It wraps (0.29.1): the buttons do not shrink, so in one unwrapping row the
+   summary and the status took the squeeze ("1–20 / 1.284" in four lines at
+   320px) and with Spanish labels Next left the strip by 64px. Now the
+   controls move to their own line at the end and the summary keeps its. */
 .mhmui-pagination.mhmui-pagination--footer {
+	flex-wrap: wrap;
 	justify-content: space-between;
+	row-gap: 8px;
 	margin-top: 0;
 	padding: 10px 16px;
 	border-top: 1px solid var( --mhmui-border-divider );
 	background: var( --mhmui-neutral-soft );
 }
 .mhmui-pagination__summary { color: var( --mhmui-text-muted ); }
-.mhmui-pagination__controls { display: flex; align-items: center; gap: 8px; }
-.mhmui-pagination--footer .mhmui-pagination__status { color: var( --mhmui-text-secondary ); }
+.mhmui-pagination__controls {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-inline-start: auto;
+	min-width: 0;
+}
+.mhmui-pagination--footer .mhmui-pagination__status {
+	color: var( --mhmui-text-secondary );
+	text-align: center;
+}
 
 .mhmui-notice { margin: 12px 0; }
 

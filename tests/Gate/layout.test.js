@@ -1805,6 +1805,35 @@ describe( 'Inline DetailList shares the row fairly (0.28.1)', () => {
 } );
 
 /*
+ * 0.29.1 (break-ui, Pagination): the footer strip was one unwrapping flex
+ * row. The buttons do not shrink, so the summary and the status took the
+ * squeeze -- "1–20 / 1.284" in four lines at 320px -- and with Spanish
+ * labels the Next button left the strip by 64px. The strip now wraps: the
+ * controls move to their own line at the end, the summary keeps one line.
+ */
+describe( 'Pagination footer wraps instead of squeezing (0.29.1)', () => {
+	const css = read( 'admin.css' );
+
+	test( 'the footer strip wraps, with a row gap', () => {
+		const body = ruleBody( css, '.mhmui-pagination.mhmui-pagination--footer' );
+		expect( body ).toMatch( /flex-wrap:\s*wrap\s*;/ );
+		expect( body ).toMatch( /row-gap:\s*8px\s*;/ );
+	} );
+
+	test( 'the controls keep to the end, also on their own line', () => {
+		const body = ruleBody( css, '.mhmui-pagination__controls' );
+		expect( body ).toMatch( /margin-inline-start:\s*auto\s*;/ );
+		expect( body ).toMatch( /min-width:\s*0\s*;/ );
+	} );
+
+	test( 'the footer status centres between the buttons when it wraps', () => {
+		expect(
+			ruleBody( css, '.mhmui-pagination--footer .mhmui-pagination__status' )
+		).toMatch( /text-align:\s*center\s*;/ );
+	} );
+} );
+
+/*
  * 0.29.0 (break-ui #5): in a table only `overflow-wrap: anywhere` lowers a
  * cell's min-content (`break-word` does not -- measured: the table stayed
  * 865px either way). One unbroken e-mail held its column at 324px and the

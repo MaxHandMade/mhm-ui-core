@@ -22,7 +22,7 @@ A consuming plugin `require_once`s `vendor/mhm/ui-core/register.php` from its
 main file and registers its own copy:
 
 ```php
-mhmuicore_register( '0.29.0', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.1', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 At `plugins_loaded` priority 0 the highest registered version boots; the rest
@@ -432,7 +432,7 @@ build from.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.29.0', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.1', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 Requiring `bootstrap.php` directly defines `MHMUICORE_VERSION` immediately, which
@@ -1247,6 +1247,23 @@ spaces) draws no link. They can still differ on a `tone` that is not a
 role name (PHP runs it through `sanitize_html_class()`), a node or a
 non-empty list where the PHP twin takes text, or a float of 1e15 or more
 as text (spelled differently).
+
+### Pagination footer wraps on a narrow card (0.29.1)
+
+- **The `variant="footer"` strip wraps** instead of squeezing. The buttons
+  do not shrink, so in one row the summary and the status took the squeeze
+  -- "1–20 / 1.284" in four lines at 320px -- and with Spanish labels
+  ("Siguiente") the Next button left the strip by 64px at 320px and 24px at
+  360px (German 7px, Turkish 15px; measured in a WP-admin-like page with
+  the long translated summary, "Mostrando 1–20 de 1.284 clientes" -- the
+  numbers depend on the card's width and the summary's length). Now the controls move to their own line
+  at the end and the summary keeps one line. Measured in Chrome at
+  320–1280px in German, Spanish and Turkish, and right-to-left: nothing
+  overflows; from 500px up (Spanish, with the long summary "Mostrando 1–20 de 1.284 clientes": from 580px) the strip is one row
+  as before.
+- At 320px the status ("Página 1 de 65") can still take two or three lines
+  between the buttons. The `inline` variant is unchanged (it fitted).
+- Served by the loader, so it shows without a rebuild.
 
 ### Break cell for one long value (0.29.0)
 
