@@ -1268,6 +1268,18 @@ h1.mhmui-page-header__title.mhmui-page-header__title {
 	border-collapse: collapse;
 	font-variant-numeric: tabular-nums;
 }
+/* Break cell (0.29.0): for one long unbroken value -- an e-mail, a URL, an
+   IBAN, an id. In a table only `anywhere` lowers a cell's min-content
+   (`break-word` does not), so one such value held its column at its full
+   length and the table scrolled (324px, 82px at 1024px, break-ui #5). Opt-in,
+   not on every cell: there it split ordinary e-mails at 360px while the
+   table still scrolled. The 10em floor keeps the column from falling to a
+   few letters (69px, 11 lines). :where() keeps it under the stacked cell's
+   `min-width: 0`, so a card is never held at 10em. */
+:where( .mhmui-table ) .mhmui-table__break {
+	overflow-wrap: anywhere;
+	min-width: 10em;
+}
 .mhmui-table__caption {
 	text-align: start;
 	padding: 14px 16px;
