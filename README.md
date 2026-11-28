@@ -1254,7 +1254,9 @@ as text (spelled differently).
   do not shrink, so in one row the summary and the status took the squeeze
   -- "1–20 / 1.284" in four lines at 320px -- and with Spanish labels
   ("Siguiente") the Next button left the strip by 64px at 320px and 24px at
-  360px (German 7px, Turkish 15px). Now the controls move to their own line
+  360px (German 7px, Turkish 15px; measured in a WP-admin-like page with
+  the long translated summary, "Mostrando 1–20 de 1.284 clientes" -- the
+  numbers depend on the card's width and the summary's length). Now the controls move to their own line
   at the end and the summary keeps one line. Measured in Chrome at
   320–1280px in German, Spanish and Turkish, and right-to-left: nothing
   overflows; from 500px up (Spanish, with the long summary "Mostrando 1–20 de 1.284 clientes": from 580px) the strip is one row

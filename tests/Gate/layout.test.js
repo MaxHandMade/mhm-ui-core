@@ -1825,6 +1825,12 @@ describe( 'Pagination footer wraps instead of squeezing (0.29.1)', () => {
 		expect( body ).toMatch( /margin-inline-start:\s*auto\s*;/ );
 		expect( body ).toMatch( /min-width:\s*0\s*;/ );
 	} );
+
+	test( 'the footer status centres between the buttons when it wraps', () => {
+		expect(
+			ruleBody( css, '.mhmui-pagination--footer .mhmui-pagination__status' )
+		).toMatch( /text-align:\s*center\s*;/ );
+	} );
 } );
 
 /*

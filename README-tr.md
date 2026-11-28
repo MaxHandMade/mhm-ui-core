@@ -1136,7 +1136,9 @@ ondalık sayıda (farklı yazılır) hâlâ ayrışabilirler.
   daralmadığı için tek satırda baskıyı özet ve durum metni alıyordu --
   320px'te "1–20 / 1.284" dört satır -- ve İspanyolca etiketlerle
   ("Siguiente") Sonraki düğmesi şeritten 320px'te 64px, 360px'te 24px
-  taşıyordu (Almanca 7px, Türkçe 15px). Artık kontroller sona hizalı kendi
+  taşıyordu (Almanca 7px, Türkçe 15px; WP yönetimine benzeyen bir
+  sayfada uzun çevrilmiş özetle, "Mostrando 1–20 de 1.284 clientes", ölçüldü
+  -- rakamlar kartın genişliğine ve özetin uzunluğuna bağlıdır). Artık kontroller sona hizalı kendi
   satırına geçer, özet tek satırda kalır. Chrome'da 320–1280px, Almanca,
   İspanyolca, Türkçe ve sağdan sola ölçüldü: taşma yok; 500px'ten itibaren
   (İspanyolca, uzun özetle "Mostrando 1–20 de 1.284 clientes": 580px'ten) şerit eskisi gibi tek satır.
