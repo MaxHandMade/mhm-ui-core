@@ -1919,3 +1919,35 @@ describe( 'StatCard keeps a long value inside a narrow card (0.27.5)', () => {
 		);
 	} );
 } );
+
+/*
+ * House rule (react-admin-ui.md §6b, user-approved 2026-11-28): a text field
+ * never gets a font-size under 16px -- iOS Safari zooms the page into a field
+ * under 16px on focus (WP core sets 16px at <=782px for the same reason).
+ * Every rule of the three stylesheets, inside @media/@container too, whose
+ * selector targets a text field (input that is not a checkbox, radio, range,
+ * button-like or hidden; textarea; select) is read. Today the kit styles no
+ * text field (WP core does); the gate keeps a future one honest.
+ */
+describe( 'Text fields never under 16px (house rule)', () => {
+	const TEXT_FIELD =
+		/(^|[\s>+~(,])(input|textarea|select)(?=$|[\s.:#[>+~),])/;
+	const NOT_TEXT =
+		/type=["']?(checkbox|radio|range|submit|button|reset|color|file|hidden|image)/;
+
+	test.each( [ 'admin.css', 'front.css', 'pro.css' ] )(
+		'%s gives no text field a font-size under 16px',
+		( file ) => {
+			const offenders = rules( read( file ) )
+				.filter( ( [ sel ] ) => TEXT_FIELD.test( sel ) && ! NOT_TEXT.test( sel ) )
+				.map( ( [ sel, body ] ) => [ sel, ( body.match( /font-size:\s*([^;]+);/ ) || [] )[ 1 ] ] )
+				.filter( ( [ , size ] ) => size !== undefined )
+				.filter( ( [ , size ] ) => {
+					const px = /^(\d+(?:\.\d+)?)px$/.exec( size.trim() );
+					// A non-px size (em, rem, %, var()) cannot be checked here: flag it.
+					return ! px || parseFloat( px[ 1 ] ) < 16;
+				} );
+			expect( offenders ).toEqual( [] );
+		}
+	);
+} );
