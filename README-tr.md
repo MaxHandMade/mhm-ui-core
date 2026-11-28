@@ -216,7 +216,7 @@ da bu tek yanlış cümle yüzünden taşıdı.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.28.0', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.28.1', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 `bootstrap.php`'yi doğrudan require etmek `MHMUICORE_VERSION`'ı anında tanımlar
@@ -721,7 +721,7 @@ parite kapısı eşitlik arar, uyumluluk değil.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.28.0', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.28.1', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 🔴 Sürüm dizesi **elle yazılır** (kayıt, herhangi bir bootstrap yüklenmeden önce koşar) ve
@@ -1129,6 +1129,26 @@ oluşan `back.label` bağlantı çizmez. Rol adı olmayan bir `tone`'da (PHP onu
 `sanitize_html_class()`'tan geçirir), PHP ikizinin metin beklediği yerde düğüm
 ya da boş olmayan liste verildiğinde, ya da metin olarak 1e15 ve üstü bir
 ondalık sayıda (farklı yazılır) hâlâ ayrışabilirler.
+
+### Satır içi DetailList satırı adil paylaşır (0.28.1)
+
+- **`DetailList layout="inline"` her çifti iki izli bir ızgarada çizer**
+  (`minmax( 0, auto ) minmax( 0, auto )`), esnek satırda değil. Sığdığında
+  iki taraf da doğal genişliğini korur, sığmadığında boş alan eşit
+  paylaşılır. Esnek satırda uzun bir değer (e-posta, adres) satırı alıyor,
+  etiket en dar hâline iniyordu: 320px'te "E-Mail-Adresse" 42px genişlikte
+  iki satır; artık tek satır, 80px.
+- Kısa bir değerin ("0", "—") yanındaki uzun etiket eskisi gibi satırını
+  korur; satırdan uzun etiket kelime arasından kırılır, izine sığmayan tek
+  bir kelime kendi içinden bölünür (esnek satırda satırı taşırıyordu,
+  160px'te 92px).
+- Chrome'da 320–1280px, İngilizce, Almanca ve sağdan sola ölçüldü: taşma ve
+  örtüşme yok. 160px'te (320px'te %200 yakınlaştırma) uzun bir değerin
+  yanındaki etiket satırın yarısını alır ve kelime içinden kırılabilir.
+- Satır içi düzenin `.mhmui-detail-list__item`'ı artık esnek kap değil:
+  orada `flex`'e dayanan tüketici kuralı (çocuklarda `order`, `flex-grow`)
+  artık uygulanmaz. Yığılmış düzen (varsayılan) değişmedi. Yükleyiciyle
+  gelir, yeniden derleme gerekmez.
 
 ### Sığmayan yığın tablosu yığılır (0.28.0)
 
