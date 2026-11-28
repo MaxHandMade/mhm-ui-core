@@ -22,7 +22,7 @@ A consuming plugin `require_once`s `vendor/mhm/ui-core/register.php` from its
 main file and registers its own copy:
 
 ```php
-mhmuicore_register( '0.28.1', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.0', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 At `plugins_loaded` priority 0 the highest registered version boots; the rest
@@ -432,7 +432,7 @@ build from.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.28.1', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.0', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 Requiring `bootstrap.php` directly defines `MHMUICORE_VERSION` immediately, which
@@ -1247,6 +1247,27 @@ spaces) draws no link. They can still differ on a `tone` that is not a
 role name (PHP runs it through `sanitize_html_class()`), a node or a
 non-empty list where the PHP twin takes text, or a float of 1e15 or more
 as text (spelled differently).
+
+### Break cell for one long value (0.29.0)
+
+- **New cell class `mhmui-table__break`** for a cell holding one long
+  unbroken value -- an e-mail, a URL, an IBAN, an id. It breaks anywhere,
+  so the column no longer holds the value's full length, with a `10em`
+  floor so it never falls to a few letters. Measured in Chrome on a
+  customers table (German labels, worst-case data): a 64-character e-mail
+  held its column at 324px and the table scrolled 6px at 1100px, 82px at
+  1024px, 145px at 961px and 199px at 783px; with the class 0, 0, 0 and 28px.
+- **Opt-in, per cell.** On every cell it hurts: in a table only
+  `overflow-wrap: anywhere` lowers a cell's narrowest width (`break-word`
+  does not), and on ordinary data at 360px that split short e-mails into
+  three or four lines while the table still scrolled. Put it on the column
+  that holds such values, not on names, figures or status pills.
+- The floor also applies when every value is short: the column is at least
+  `10em` wide. In a stacked card the stacked cell's `min-width: 0` wins
+  (the class is `:where( .mhmui-table ) .mhmui-table__break`), so a card is
+  never held at `10em`.
+- Served by the loader. A consumer adds the class to its cells, so it shows
+  once the consumer's own markup carries it.
 
 ### Inline DetailList shares the row fairly (0.28.1)
 

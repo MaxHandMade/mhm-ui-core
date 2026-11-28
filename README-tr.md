@@ -216,7 +216,7 @@ da bu tek yanlış cümle yüzünden taşıdı.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.28.1', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.0', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 `bootstrap.php`'yi doğrudan require etmek `MHMUICORE_VERSION`'ı anında tanımlar
@@ -721,7 +721,7 @@ parite kapısı eşitlik arar, uyumluluk değil.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.28.1', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.0', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 🔴 Sürüm dizesi **elle yazılır** (kayıt, herhangi bir bootstrap yüklenmeden önce koşar) ve
@@ -1129,6 +1129,27 @@ oluşan `back.label` bağlantı çizmez. Rol adı olmayan bir `tone`'da (PHP onu
 `sanitize_html_class()`'tan geçirir), PHP ikizinin metin beklediği yerde düğüm
 ya da boş olmayan liste verildiğinde, ya da metin olarak 1e15 ve üstü bir
 ondalık sayıda (farklı yazılır) hâlâ ayrışabilirler.
+
+### Tek uzun değer için bölünen hücre (0.29.0)
+
+- **Yeni hücre sınıfı `mhmui-table__break`**: tek parça uzun bir değer
+  taşıyan hücre için (e-posta, adres, IBAN, kimlik). Değer her yerden
+  bölünebilir, sütun artık değerin tam uzunluğunu tutmaz; birkaç harfe
+  düşmemesi için `10em` tabanı var. Chrome'da bir müşteri tablosunda
+  ölçüldü (Almanca etiketler, en kötü veri): 64 karakterlik bir e-posta
+  sütununu 324px'te tutuyor, tablo 1100px'te 6px, 1024px'te 82px, 961px'te
+  145px, 783px'te 199px kayıyordu; sınıfla 0, 0, 0 ve 28px.
+- **İsteğe bağlı, hücre başına.** Her hücreye uygulamak zararlı: tabloda
+  hücrenin en dar genişliğini yalnız `overflow-wrap: anywhere` düşürür
+  (`break-word` düşürmez); sıradan veride 360px'te kısa e-postaları üç-dört
+  satıra bölerken tablo yine kayıyordu. Sınıfı böyle değerleri taşıyan
+  sütuna koyun; ada, tutara, durum rozetine değil.
+- Taban, değerlerin hepsi kısa olsa da geçerlidir: sütun en az `10em`
+  genişliktedir. Yığılmış kartta yığılmış hücrenin `min-width: 0` kuralı
+  kazanır (sınıf `:where( .mhmui-table ) .mhmui-table__break`), kart `10em`'de
+  tutulmaz.
+- Yükleyiciyle gelir. Sınıfı tüketici kendi hücrelerine ekler; işaretleme
+  onu taşıdığında görünür.
 
 ### Satır içi DetailList satırı adil paylaşır (0.28.1)
 
