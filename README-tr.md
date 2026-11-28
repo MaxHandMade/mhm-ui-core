@@ -216,7 +216,7 @@ da bu tek yanlış cümle yüzünden taşıdı.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.29.0', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.1', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 `bootstrap.php`'yi doğrudan require etmek `MHMUICORE_VERSION`'ı anında tanımlar
@@ -721,7 +721,7 @@ parite kapısı eşitlik arar, uyumluluk değil.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.29.0', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.1', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 🔴 Sürüm dizesi **elle yazılır** (kayıt, herhangi bir bootstrap yüklenmeden önce koşar) ve
@@ -1129,6 +1129,20 @@ oluşan `back.label` bağlantı çizmez. Rol adı olmayan bir `tone`'da (PHP onu
 `sanitize_html_class()`'tan geçirir), PHP ikizinin metin beklediği yerde düğüm
 ya da boş olmayan liste verildiğinde, ya da metin olarak 1e15 ve üstü bir
 ondalık sayıda (farklı yazılır) hâlâ ayrışabilirler.
+
+### Pagination altbilgisi dar kartta satır kırar (0.29.1)
+
+- **`variant="footer"` şeridi sıkışmak yerine satır kırar.** Düğmeler
+  daralmadığı için tek satırda baskıyı özet ve durum metni alıyordu --
+  320px'te "1–20 / 1.284" dört satır -- ve İspanyolca etiketlerle
+  ("Siguiente") Sonraki düğmesi şeritten 320px'te 64px, 360px'te 24px
+  taşıyordu (Almanca 7px, Türkçe 15px). Artık kontroller sona hizalı kendi
+  satırına geçer, özet tek satırda kalır. Chrome'da 320–1280px, Almanca,
+  İspanyolca, Türkçe ve sağdan sola ölçüldü: taşma yok; 500px'ten itibaren
+  (İspanyolca, uzun özetle "Mostrando 1–20 de 1.284 clientes": 580px'ten) şerit eskisi gibi tek satır.
+- 320px'te durum metni ("Página 1 de 65") düğmelerin arasında iki-üç satır
+  alabilir. `inline` türü değişmedi (sığıyordu).
+- Yükleyiciyle gelir, yeniden derleme gerekmez.
 
 ### Tek uzun değer için bölünen hücre (0.29.0)
 
