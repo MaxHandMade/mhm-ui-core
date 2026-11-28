@@ -1805,6 +1805,47 @@ describe( 'Inline DetailList shares the row fairly (0.28.1)', () => {
 } );
 
 /*
+ * 0.29.0 (break-ui #5): in a table only `overflow-wrap: anywhere` lowers a
+ * cell's min-content (`break-word` does not -- measured: the table stayed
+ * 865px either way). One unbroken e-mail held its column at 324px and the
+ * table scrolled 82px at 1024px. Not every cell: on demo data at 360px that
+ * split ordinary e-mails into 3-4 lines while the table still scrolled. So
+ * an opt-in cell class, with a 10em floor (without it the column fell to
+ * 69px, 11 lines). :where() keeps it under the stacked layout's own
+ * `min-width: 0` on cells, so a stacked card is never held at 10em.
+ */
+describe( 'DataTable break cell (0.29.0)', () => {
+	const css = read( 'admin.css' );
+	const BREAK = ':where( .mhmui-table ) .mhmui-table__break';
+
+	test( 'breaks anywhere, with a 10em floor, at (0,1,0)', () => {
+		const body = ruleBody( css, BREAK );
+		expect( body ).not.toBeNull();
+		expect( body ).toMatch( /overflow-wrap:\s*anywhere\s*;/ );
+		expect( body ).toMatch( /min-width:\s*10em\s*;/ );
+		expect( specificity( BREAK ) ).toEqual( [ 0, 1, 0 ] );
+	} );
+
+	test( 'the stacked cell rule outranks it, so a card resets the floor', () => {
+		const stacked = '.mhmui-table--stack tbody td';
+		// rules(): the selector is grouped with `tbody th`, which ruleBody()
+		// does not match. Both stacked blocks (floor and --no-fit twin).
+		const bodies = rules( css )
+			.filter( ( [ sel ] ) => sel === stacked || sel === `:where( .mhmui-table-wrap--no-fit ) ${ stacked }` )
+			.map( ( [ , body ] ) => body );
+		expect( bodies ).toHaveLength( 2 );
+		bodies.forEach( ( body ) => expect( body ).toMatch( /min-width:\s*0\s*;/ ) );
+		expect( compareSpecificity( specificity( stacked ), specificity( BREAK ) ) ).toBeGreaterThan( 0 );
+	} );
+
+	test( 'the class is set by exactly one rule', () => {
+		expect(
+			rules( css ).filter( ( [ sel ] ) => sel.includes( 'mhmui-table__break' ) )
+		).toHaveLength( 1 );
+	} );
+} );
+
+/*
  * 0.27.5 (rentiva-dev 2026-11-28): at 390px the two-column grid gave a card
  * body of 94px and "152.050,00 ₺" needed 118px, so the value overflowed by
  * 24px (the symbol fell to its own line). With the no-break space alone it
