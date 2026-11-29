@@ -311,11 +311,12 @@
    2026-09-03 and renamed into the package namespace; the product keeps its
    .mhm-* rules until it migrates. Only --mhmui-* tokens below.
 
-   The kit's tier-lock component is deliberately absent from this list, and from
-   this file. Its styles moved to pro.css in 0.8.1 because this stylesheet is the
-   one a free core enqueues, and a reviewer greps the ZIP: a lock class in the
-   free core's own CSS reads as crippleware whatever it is used for. Naming the
-   component here put the word back into that same grep for one comment's sake --
+   One kit component is deliberately absent from this list, and from this file.
+   Its styles moved to their own stylesheet in 0.8.1 because this one is the
+   stylesheet every consumer enqueues, and a WordPress.org reviewer greps the
+   ZIP: its class here reads as gating the plugin's own features whatever it is
+   used for. Naming the component here put its name back into that same grep
+   for one comment's sake --
    measured 2026-09-06 while a consumer moved to ^0.9. The list is now also
    simply accurate: nothing below styles that component.
    ============================================================================= */
@@ -944,8 +945,9 @@ h1.mhmui-page-header__title.mhmui-page-header__title {
 	/* Above what scrolls under it. Where the columns stack at a viewport
 	   above 782px (a narrow container), the pinned aside overlaps main, and
 	   a positioned box there -- `.mhmui-table-wrap` since 0.27.3 -- would
-	   paint over it without this. */
-	z-index: 1;
+	   paint over it without this. 2, not 1 (0.29.2): a collapsible Widget's
+	   actions sit at z-index 1 in main, and on a tie the later box wins. */
+	z-index: 2;
 }
 /* After the base rule on purpose: same selector, so order is the override. */
 @media ( max-width: 782px ) {
@@ -1431,7 +1433,7 @@ h1.mhmui-page-header__title.mhmui-page-header__title {
 }
 /* WP core forms.css draws the checked mark as an oversized ::before sized for
    its own box; at <=782px it is 30px, so on the kit's 16px box it spilled out
-   (measured in the Lite pilot, 0.19.0). The mark keeps WP's desktop ratio
+   (measured in the first consumer pilot, 0.19.0). The mark keeps WP's desktop ratio
    (1.3125 of the box) at every width. The attribute selector outranks WP's
    rule on specificity, not on stylesheet order. */
 .mhmui-table__select-hit input[type="checkbox"]:checked::before {
@@ -1633,7 +1635,7 @@ h1.mhmui-page-header__title.mhmui-page-header__title {
 		text-align: start;
 	}
 	/* The title sits beside the checkbox whatever the cell order (0.27.4).
-	   Placed by order, a labelled cell written before it (Rentiva Pro's
+	   Placed by order, a labelled cell written before it (a consumer's
 	   "Request" column) took row 2 at full width and pushed the title to
 	   row 3, leaving the checkbox alone on row 1. */
 	.mhmui-table--stack tbody .mhmui-table__primary {

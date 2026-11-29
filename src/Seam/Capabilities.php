@@ -1,6 +1,6 @@
 <?php
 /**
- * Capabilities a Pro add-on grants to a free core.
+ * Capabilities an extension grants to a core plugin.
  *
  * @package MHMUiCore\Seam
  */
@@ -14,15 +14,16 @@ use InvalidArgumentException;
 /**
  * The capability half of the seam.
  *
- * A capability is something the core CAN DO ONCE PRO IS PRESENT -- never
- * something the core withholds until Pro is present. The design document's
- * three absences hold here by construction: the core has no artificial limit
- * (there is nothing here that counts or caps), no licence code (granting is a
- * plain method call from the add-on, not a key check), and no outbound HTTP.
+ * A capability is something the core CAN DO ONCE AN EXTENSION IS PRESENT --
+ * never something the core withholds until one is. The design document's three
+ * absences hold here by construction: the core has no artificial limit (there
+ * is nothing here that counts or caps), no key check (granting is a plain
+ * method call from the extension), and no outbound HTTP.
  *
  * Read that distinction as a rule for the core's own code: `if ( ! $caps->has(
- * 'x' ) ) { refuse_something_the_core_could_do(); }` is crippleware and does
- * not belong in a free core. `if ( $caps->has( 'x' ) ) { do_more(); }` is the
+ * 'x' ) ) { refuse_something_the_core_could_do(); }` withholds what the core
+ * can already do, and does not belong in it. `if ( $caps->has( 'x' ) ) {
+ * do_more(); }` is the
  * seam working as designed.
  */
 final class Capabilities {
@@ -58,7 +59,7 @@ final class Capabilities {
 	}
 
 	/**
-	 * Grant a capability. The Pro add-on calls this.
+	 * Grant a capability. The extension calls this.
 	 *
 	 * @param string $capability Name, ^[a-z][a-z0-9_]*$.
 	 * @return void
@@ -73,7 +74,7 @@ final class Capabilities {
 	}
 
 	/**
-	 * Whether a capability is granted, by the add-on or by a WordPress filter.
+	 * Whether a capability is granted, by an extension or by a WordPress filter.
 	 *
 	 * @param string $capability Name.
 	 * @return bool

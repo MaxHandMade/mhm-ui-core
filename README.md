@@ -22,7 +22,7 @@ A consuming plugin `require_once`s `vendor/mhm/ui-core/register.php` from its
 main file and registers its own copy:
 
 ```php
-mhmuicore_register( '0.29.1', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.2', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 At `plugins_loaded` priority 0 the highest registered version boots; the rest
@@ -432,7 +432,7 @@ build from.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.29.1', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.2', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 Requiring `bootstrap.php` directly defines `MHMUICORE_VERSION` immediately, which
@@ -1248,6 +1248,27 @@ role name (PHP runs it through `sanitize_html_class()`), a node or a
 non-empty list where the PHP twin takes text, or a float of 1e15 or more
 as text (spelled differently).
 
+### Neutral wording in what a WordPress.org ZIP keeps (0.29.2)
+
+- **Comments only, no behaviour change.** The docblocks of `src/Seam/`
+  (`Capabilities`, `SlotRegistry`), `bootstrap.php`, `admin.css`,
+  `src/Kit/Icons.php` and the `composer.json` description now say "core
+  plugin" and "extension" instead of naming a paid edition. A consumer
+  resubmitting to WordPress.org had Guideline 5 flag "The Pro add-on calls
+  this." in 0.29.1: a reviewer greps raw text, so a comment counts.
+- **New gate `tests/ShippedWordingTest.php`** reads every file in
+  `tests/shipped-files.txt` that the "What a free core must keep out of its
+  ZIP" table above does not exclude, and fails on edition vocabulary (pro,
+  add-on, free core, paid, premium, upgrade, unlock, lite, tier, licence...).
+  The `'pro'` kit surface and its `mhmuicore-pro` handle are public API and
+  stay; the gate strips those two literals before matching. Against 0.29.1
+  it reports 38 lines; now 0.
+- **`DetailLayout` aside `z-index: 2`** (was 1): a collapsible Widget's
+  actions sit at `z-index: 1` in main, and on that tie the later box painted
+  over a pinned aside written first.
+- Served by the loader, so it shows without a rebuild. Consumers rebuilding
+  a WordPress.org ZIP should take this version before building it.
+
 ### Pagination footer wraps on a narrow card (0.29.1)
 
 - **The `variant="footer"` strip wraps** instead of squeezing. The buttons
@@ -1400,7 +1421,7 @@ as text (spelled differently).
 - **`DetailLayout`:** at 782px and below the aside no longer pins
   (`position: static`, no viewport cap). Stacked, an aside placed before
   main stayed sticky and covered what scrolled under it. Above 782px the
-  aside still pins and now has `z-index: 1`, so a table under it does not
+  aside still pins and now has `z-index: 1` (2 since 0.29.2), so a table under it does not
   paint over it. A consumer's local `position: static` patch can go.
 - **Known limit:** above 782px the columns also stack when the container is
   narrower than about 800px (a folded menu, an AdminShell sidebar); the

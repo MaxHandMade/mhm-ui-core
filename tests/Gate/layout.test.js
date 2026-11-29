@@ -606,7 +606,27 @@ describe( 'vertical rhythm is owned by the page shell (0.14.0)', () => {
 		expect( base ).toBeDefined();
 		expect( narrow ).toBeDefined();
 		expect( narrow.offset ).toBeGreaterThan( base.offset );
-		expect( base.rule.toString() ).toMatch( /z-index:\s*1(?!\d)/ );
+		// Above every positioned box in main that sets its own layer, not tied
+		// with one: on a tie the later box paints over an aside written first
+		// (0.29.2 -- a collapsible Widget's actions are at z-index 1).
+		const zOf = ( rule ) => {
+			let z = null;
+			rule.walkDecls( 'z-index', ( d ) => {
+				z = Number( d.value );
+			} );
+			return z;
+		};
+		const asideZ = zOf( base.rule );
+		expect( asideZ ).toBeGreaterThanOrEqual( 2 );
+		// Every other z-index the kit sets, not only the one known today.
+		const others = [];
+		postcss.parse( admin ).walkRules( ( rule ) => {
+			if ( ! rule.selector.includes( '__aside' ) && null !== zOf( rule ) ) {
+				others.push( zOf( rule ) );
+			}
+		} );
+		expect( others.length ).toBeGreaterThan( 0 ); // .mhmui-widget__actions today.
+		expect( asideZ ).toBeGreaterThan( Math.max( ...others ) );
 	} );
 
 	test( 'ConfirmButton targets are at least 44px (WCAG 2.2 2.5.8 asks 24; the kit asks 44)', () => {

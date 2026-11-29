@@ -34,7 +34,7 @@ namespace MHMUiCore\Kit;
  * Admin only, today. mhmuicore_enqueue_kit('front') declares no `dashicons`
  * dependency (bootstrap.php) and front.css ships no icon source, so on the
  * front end the span renders and no glyph is drawn. This is a known limit --
- * the free core's every front-end page should not carry core's icon font for
+ * a core plugin's every front-end page should not carry core's icon font for
  * one card. The real fix is the inline-SVG layer, a later slice.
  *
  * Never throws: a malformed entry is skipped, exactly as StatCard drops a
