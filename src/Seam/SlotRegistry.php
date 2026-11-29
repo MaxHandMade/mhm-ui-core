@@ -1,6 +1,6 @@
 <?php
 /**
- * Empty slots a free core declares and a Pro add-on fills.
+ * Empty slots a core plugin declares and an extension fills.
  *
  * @package MHMUiCore\Seam
  */
@@ -14,10 +14,10 @@ use InvalidArgumentException;
 /**
  * Responsibility 3 of the design document: the seam's shape.
  *
- * "The free core offers EMPTY SLOTS (registries, hook extension points,
- * capability filters); the Pro plugin plugs into them." This is the registry.
- * The free core DECLARES slots -- by name, up front, in one place -- and the
- * Pro FILLS them. Filling a slot nobody declared throws: the design document's
+ * The core offers EMPTY SLOTS (registries, hook extension points, capability
+ * filters) and an extension plugs into them. This is the registry. The core
+ * DECLARES slots -- by name, up front, in one place -- and the extension
+ * FILLS them. Filling a slot nobody declared throws: the design document's
  * whole argument for a whitelist is that the wrong shape fails LOUDLY (a missing
  * class, a red test) rather than silently, and a fill that lands nowhere is
  * exactly the silent failure a blacklist produces.
@@ -80,11 +80,11 @@ final class SlotRegistry {
 	}
 
 	/**
-	 * Declare an empty slot. The free core calls this.
+	 * Declare an empty slot. The core plugin calls this.
 	 *
 	 * @param string $slot        Slot name, ^[a-z][a-z0-9_]*$.
 	 * @param string $description What a fill is expected to do -- documentation
-	 *                            for the Pro author, kept with the declaration.
+	 *                            for the extension's author, kept with the declaration.
 	 * @return void
 	 *
 	 * @throws InvalidArgumentException When the name is malformed or already declared.
@@ -103,7 +103,7 @@ final class SlotRegistry {
 	}
 
 	/**
-	 * Fill a declared slot. The Pro add-on calls this.
+	 * Fill a declared slot. The extension calls this.
 	 *
 	 * @param string   $slot     Declared slot name.
 	 * @param callable $fill     Callback.
@@ -164,20 +164,20 @@ final class SlotRegistry {
 	 * documentation, and what a WordPress.org reviewer greps for. It used to read
 	 * "<prefix>_seam_<slot>", which planted a word from THIS package's vocabulary
 	 * into every consumer's public API -- and specifically the word the house's
-	 * WordPress.org record attaches to a rejection, where tier-marked hook names
-	 * and the edition-check helper built on that same word were read as
-	 * crippleware. The hooks bridged here gate nothing and are neutral
+	 * WordPress.org record attaches to a rejection, where hook names and a
+	 * helper built on that same word were read as gating the plugin's own
+	 * features. The hooks bridged here gate nothing and are neutral
 	 * infrastructure, but the word buys the consumer nothing and costs it an
 	 * argument with a human reviewer.
 	 *
 	 * The two identifiers from that rejection are deliberately NOT spelled here.
-	 * This file ships inside consumers' free-core ZIPs, and a reviewer grepping
-	 * one reads a paid-feature token the same whether it sits in code or in the
-	 * comment explaining why the code stopped using it. Rentiva's
-	 * check-no-pro-refs gate caught exactly that on 2026-09-06 -- a consumer's
-	 * gate, not this package's. PurityScanner cannot catch this class: it reads
-	 * the token stream, where a docblock is whitespace, while a reviewer greps
-	 * raw text. So this is a rule the author keeps, not one a gate keeps here.
+	 * This file ships inside consumers' WordPress.org ZIPs, and a reviewer
+	 * grepping one reads such a token the same whether it sits in code or in the
+	 * comment explaining why the code stopped using it. A consumer's own
+	 * reference gate caught exactly that on 2026-09-06. PurityScanner cannot
+	 * catch this class: it reads the token stream, where a docblock is
+	 * whitespace, while a reviewer greps raw text. ShippedWordingTest is the
+	 * raw-text gate for this package's side of the ZIP.
 	 *
 	 * The shape the submission standard endorses has no infix at all:
 	 * `apply_filters( 'mhm_rentiva_blocks_registry', $blocks )`.

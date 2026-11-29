@@ -216,7 +216,7 @@ da bu tek yanlış cümle yüzünden taşıdı.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.29.1', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.2', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 `bootstrap.php`'yi doğrudan require etmek `MHMUICORE_VERSION`'ı anında tanımlar
@@ -721,7 +721,7 @@ parite kapısı eşitlik arar, uyumluluk değil.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.29.1', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.2', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 🔴 Sürüm dizesi **elle yazılır** (kayıt, herhangi bir bootstrap yüklenmeden önce koşar) ve
@@ -1130,6 +1130,26 @@ oluşan `back.label` bağlantı çizmez. Rol adı olmayan bir `tone`'da (PHP onu
 ya da boş olmayan liste verildiğinde, ya da metin olarak 1e15 ve üstü bir
 ondalık sayıda (farklı yazılır) hâlâ ayrışabilirler.
 
+### WordPress.org ZIP'inde kalan dosyalarda nötr dil (0.29.2)
+
+- **Yalnız yorumlar, davranış değişmedi.** `src/Seam/` (`Capabilities`,
+  `SlotRegistry`), `bootstrap.php`, `admin.css`, `src/Kit/Icons.php`
+  docblock'ları ve `composer.json` açıklaması artık ücretli sürüm adı yerine
+  "core plugin" ve "extension" diyor. WordPress.org'a yeniden gönderilen bir
+  tüketicide Guideline 5, 0.29.1'deki "The Pro add-on calls this." satırını
+  işaretledi: inceleyici ham metni tarar, yorum da sayılır.
+- **Yeni kapı `tests/ShippedWordingTest.php`:** `tests/shipped-files.txt`
+  içinde, yukarıdaki "free core ZIP'inden ne çıkar" tablosunun dışlamadığı her
+  dosyayı okur; sürüm sözcüğü (pro, add-on, free core, paid, premium,
+  upgrade, unlock, lite, tier, licence...) bulursa kırılır. `'pro'` kit
+  yüzeyi ve `mhmuicore-pro` tutamacı genel API'dir, kalır; kapı bu iki
+  sabiti eşleştirmeden önce siler. 0.29.1'e karşı 38 satır bulur, şimdi 0.
+- **`DetailLayout` yan sütunu `z-index: 2`** (önceden 1): açılır-kapanır
+  Widget'ın eylemleri ana sütunda `z-index: 1` taşır; bu eşitlikte sonra
+  gelen kutu, önce yazılmış sabit yan sütunun üstüne boyanıyordu.
+- Yükleyici sunar, yeniden derleme gerekmez. WordPress.org ZIP'i yeniden
+  üreten tüketici bu sürümü alıp öyle derlemeli.
+
 ### Pagination altbilgisi dar kartta satır kırar (0.29.1)
 
 - **`variant="footer"` şeridi sıkışmak yerine satır kırar.** Düğmeler
@@ -1280,7 +1300,7 @@ ondalık sayıda (farklı yazılır) hâlâ ayrışabilirler.
 - **`DetailLayout`:** 782px ve altında yan sütun artık sabitlenmez
   (`position: static`, görünüm yüksekliği sınırı yok). Yığılmış düzende ana
   sütundan önce konan yan sütun yapışık kalıyor ve altından kayanı örtüyordu.
-  782px üstünde yan sütun hâlâ sabitlenir ve artık `z-index: 1` taşır; altındaki
+  782px üstünde yan sütun hâlâ sabitlenir ve artık `z-index: 1` (0.29.2’den beri 2) taşır; altındaki
   tablo onun üstüne boyanmaz. Tüketicinin yerel `position: static` yaması
   kaldırılabilir.
 - **Bilinen sınır:** 782px üstünde de kapsayıcı yaklaşık 800px'ten darsa

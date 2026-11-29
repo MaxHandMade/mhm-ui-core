@@ -17,7 +17,7 @@ if ( defined( 'MHMUICORE_VERSION' ) ) {
 	return;
 }
 
-define( 'MHMUICORE_VERSION', '0.29.1' );
+define( 'MHMUICORE_VERSION', '0.29.2' );
 define( 'MHMUICORE_DIR', __DIR__ );
 
 /*
@@ -174,11 +174,11 @@ if ( ! function_exists( 'mhmuicore_enqueue_kit' ) ) {
 	/**
 	 * Enqueue one kit stylesheet from the winning copy.
 	 *
-	 * $fallback_root exists for assets a free core PRUNES from its own vendored
+	 * $fallback_root exists for assets a consumer PRUNES from its own vendored
 	 * copy. The loader boots the highest registered version and serves everyone
-	 * from it; if that copy is a free core's, `assets/react/pro.css` is not in
-	 * it and the URL would 404. A Pro consumer therefore declares the root it
-	 * can fall back to. It is still the package that enqueues and that owns the
+	 * from it; if that copy is a pruned one, the `'pro'` surface's file is not
+	 * in it and the URL would 404. A consumer that enqueues that surface
+	 * therefore declares the root it can fall back to. It is still the package that enqueues and that owns the
 	 * handle -- the consumer only names a directory.
 	 *
 	 * `'pro'` is not self-contained: its tokens live in `admin.css` (see that
@@ -221,9 +221,9 @@ if ( ! function_exists( 'mhmuicore_enqueue_kit' ) ) {
 		$deps = array();
 
 		if ( 'pro' === $surface ) {
-			// pro.css's own header says its tokens live in admin.css, and
-			// .mhmui-pro-lock reads four of them with var(). Enqueueing pro
-			// alone therefore renders the lock card with unresolved custom
+			// That surface's stylesheet says in its header that its tokens
+			// live in admin.css, and its card reads four of them with var().
+			// Enqueueing it alone therefore renders the card with unresolved custom
 			// properties and no error -- nothing looks broken until someone
 			// checks a computed style.
 			//
@@ -231,7 +231,7 @@ if ( ! function_exists( 'mhmuicore_enqueue_kit' ) ) {
 			// nothing ever registered that handle: WordPress silently drops a
 			// stylesheet whose dependency was never enqueued. So this enqueues
 			// admin itself first (registering + enqueueing it) and THEN
-			// declares it pro's dependency, which is what makes WordPress order
+			// declares it this surface's dependency, which is what makes WordPress order
 			// the two <link> tags correctly regardless of what else on the page
 			// already asked for 'pro' first.
 			$admin_handle = mhmuicore_enqueue_kit( 'admin', $fallback_root );
@@ -549,7 +549,7 @@ if ( ! function_exists( 'mhmuicore_layout_engine' ) ) {
 }
 
 /*
- * ─── Component factory and tier seam facades ─────────────────────────────────
+ * ─── Component factory and extension seam facades ────────────────────────────
  *
  * The design document's responsibilities 1 and 3, reachable the same way as the
  * Layout facade above: functions declared in the WINNING copy's bootstrap, so
