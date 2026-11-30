@@ -2,9 +2,9 @@
 
 /**
  * Two-column detail layout: main column and a sticky aside that drops below
- * the main column when the container gets narrow (flex-wrap -- the admin
- * stylesheet has no container queries; the same wrap-by-basis idea as the
- * StatsGrid formula). Both columns stack their children with a gap, and a kit
+ * the main column when the container gets narrow (flex-wrap, the same
+ * wrap-by-basis idea as the StatsGrid formula; once wrapped, a container
+ * query stops the aside pinning). Both columns stack their children with a gap, and a kit
  * Widget inside loses its own top margin here (the gap already spaces it).
  *
  * @param {Object}    props

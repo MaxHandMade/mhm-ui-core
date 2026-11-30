@@ -222,7 +222,16 @@
    gate (tests/Gate/layout.test.js, "front.css hierarchy declarations live
    outside :where()") exists to catch. */
 .mhmui-front .mhmui-stat-card__label { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase; }
-.mhmui-front .mhmui-stat-card__value { font-size: 1.75rem; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.mhmui-front .mhmui-stat-card__value { font-size: 1.75rem; font-size: clamp( 1rem, 13cqi, 1.75rem ); font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+/* The value scales with the body's width (0.29.4). A fixed 1.75rem pushed
+   "₺1.234.567,89" 25px out of a 176px card (the grid's --mhmui-card-min
+   track) and split "R$ 1.234.567,89" after its currency sign (Chrome,
+   2026-11-30). 13cqi keeps every one of those on one line from 176px up and
+   reaches 1.75rem at a 240px card; the fixed 1.75rem stays as the fallback
+   where cqi is unknown. contain-intrinsic-inline-size, as in admin.css: in a
+   parent that sizes to its content the contained body would count as empty
+   and the card collapse. */
+.mhmui-front .mhmui-stat-card__body { min-width: 0; container-type: inline-size; contain-intrinsic-inline-size: var( --mhmui-card-min ); }
 .mhmui-front .mhmui-stat-card__sub,
 .mhmui-front .mhmui-stat-card__delta { font-size: 0.75rem; }
 
