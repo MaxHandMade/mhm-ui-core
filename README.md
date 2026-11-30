@@ -1258,11 +1258,14 @@ as text (spelled differently).
   covered what scrolled under it, and a long aside scrolled inside itself.
   In a parent that asks for the layout's content width (`fit-content`,
   `inline-block`, a table cell, a flex item that does not grow) the layout is
-  now 360px, the aside's basis, and stacked; 0.29.3 shrank it to its content
-  (115px measured). `min-width: 0` on it lets a flex or grid item shrink
-  below that, so a "sidebar + content" shell never overflows (measured: 600px
-  flex, grid, fit-content, inline-block and table-cell parents, 900px shells
-  with a 240px sidebar). The 800px is the kit's default bases: a consumer
+  now 360px, the aside's basis, and stacked; 0.29.3 sized it to its content
+  (115px with small content; content as wide as 800px or more sat side by
+  side there and now stacks). `min-width: 0` on the layout lets it shrink
+  below 360px when it is itself the flex or grid item (measured: 600px flex,
+  grid, fit-content, inline-block and table-cell parents, 900px shells with
+  a 240px sidebar: no overflow). Inside a wrapper that is the item, the
+  wrapper's minimum is 360px: give that wrapper `min-width: 0` (or the track
+  `minmax( 0, 1fr )`), or a content column under 360px overflows. The 800px is the kit's default bases: a consumer
   that changes a basis (Rentiva Pro's messages screen sets the aside to
   340px, so its columns wrap at 780px) has a band, 780-799px there, where
   the columns sit side by side and the aside no longer pins.

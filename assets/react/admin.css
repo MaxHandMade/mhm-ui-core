@@ -931,8 +931,9 @@ h1.mhmui-page-header__title.mhmui-page-header__title {
 	   (800px) made 800px a floor that pushed a 600px parent off the page
 	   (Fable, 0.29.4 audit). So it is the aside's basis, 360px: such a
 	   parent gets a stacked 360px layout (0.29.3 shrank it to its content,
-	   115px measured), and min-width: 0 lets a flex or grid item go below
-	   it. */
+	   115px measured), and min-width: 0 lets the layout go below it when it
+	   is itself the flex or grid item; a wrapper that is the item needs its
+	   own min-width: 0 (README, 0.29.4). */
 	container: mhmui-detail / inline-size;
 	contain-intrinsic-inline-size: 360px;
 	min-width: 0;

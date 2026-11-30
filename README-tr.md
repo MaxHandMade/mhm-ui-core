@@ -1141,11 +1141,15 @@ ondalık sayıda (farklı yazılır) hâlâ ayrışabilirler.
   yan sütun kendi içinde kayıyordu. Düzenin içerik genişliğini soran bir
   ebeveynde (`fit-content`, `inline-block`, tablo hücresi, büyümeyen bir
   flex öğesi) düzen artık 360px'tir, yani yan sütunun tabanı, ve yığılır;
-  0.29.3 onu içeriğine küçültüyordu (115px ölçüldü). Üstündeki
-  `min-width: 0` bir flex ya da grid öğesinin bunun altına inmesine izin
-  verir; "kenar çubuğu + içerik" kabuğu taşmaz (600px flex, grid,
-  fit-content, inline-block ve tablo hücresi ebeveynleri, 240px kenar
-  çubuklu 900px kabuklar ölçüldü). 800px kitin varsayılan tabanlarıdır:
+  0.29.3 onu içeriğine göre boyutluyordu (küçük içerikle 115px; 800px ve
+  üstü genişlikte içerik orada yan yanaydı, şimdi yığılır). Düzenin
+  üstündeki `min-width: 0`, düzen flex ya da grid öğesinin kendisiyse
+  360px'in altına inmesine izin verir (600px flex, grid, fit-content,
+  inline-block ve tablo hücresi ebeveynleri, 240px kenar çubuklu 900px
+  kabuklar ölçüldü: taşma yok). Öğe olan bir sarmalayıcının içindeyse
+  sarmalayıcının en küçük genişliği 360px'tir: o sarmalayıcıya
+  `min-width: 0` (ya da izine `minmax( 0, 1fr )`) verin, yoksa 360px'ten
+  dar bir içerik sütunu taşar. 800px kitin varsayılan tabanlarıdır:
   bir tabanı değiştiren tüketicide (Rentiva Pro'nun mesajlar ekranı yan
   sütunu 340px yapar, sütunlar 780px'te alt alta geçer) bir bant kalır --
   orada 780-799px'te sütunlar yan yanadır ve yan sütun sabitlenmez.
