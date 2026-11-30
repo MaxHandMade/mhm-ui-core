@@ -216,7 +216,7 @@ da bu tek yanlış cümle yüzünden taşıdı.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.29.2', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.3', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 `bootstrap.php`'yi doğrudan require etmek `MHMUICORE_VERSION`'ı anında tanımlar
@@ -721,7 +721,7 @@ parite kapısı eşitlik arar, uyumluluk değil.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.29.2', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.3', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 🔴 Sürüm dizesi **elle yazılır** (kayıt, herhangi bir bootstrap yüklenmeden önce koşar) ve
@@ -1129,6 +1129,17 @@ oluşan `back.label` bağlantı çizmez. Rol adı olmayan bir `tone`'da (PHP onu
 `sanitize_html_class()`'tan geçirir), PHP ikizinin metin beklediği yerde düğüm
 ya da boş olmayan liste verildiğinde, ya da metin olarak 1e15 ve üstü bir
 ondalık sayıda (farklı yazılır) hâlâ ayrışabilirler.
+
+### Kilitli secondary ConfirmButton kilitli görünür (0.29.3)
+
+- WordPress çekirdeği `aria-disabled` bir `.button`'un yalnız yazısını
+  griye çevirir (`buttons.css`, `#8a8a8a !important`); mavi çerçevesi ve
+  beyaz zemini kalır. Bu yüzden `<ConfirmButton variant="secondary" disabled>`
+  aynı ekrandaki kilitli kit `Button`'ının yanında etkin görünüyordu. Artık
+  kitin doldurmadığı düğmeler -- secondary tetik ve onay ile varsayılan
+  boydaki iptal (meşgulken) -- kit `Button`'ının kilitli görünüşünü alır:
+  `--mhmui-neutral-soft` zemin, `--mhmui-border-divider` çerçeve. Compact
+  iptal çizimdeki görünüşünü korur. Yalnız CSS; kapı `tests/Gate/layout.test.js`.
 
 ### WordPress.org ZIP'inde kalan dosyalarda nötr dil (0.29.2)
 

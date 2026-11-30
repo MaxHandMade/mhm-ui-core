@@ -22,7 +22,7 @@ A consuming plugin `require_once`s `vendor/mhm/ui-core/register.php` from its
 main file and registers its own copy:
 
 ```php
-mhmuicore_register( '0.29.2', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.3', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 At `plugins_loaded` priority 0 the highest registered version boots; the rest
@@ -432,7 +432,7 @@ build from.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.29.2', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.3', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 Requiring `bootstrap.php` directly defines `MHMUICORE_VERSION` immediately, which
@@ -1247,6 +1247,17 @@ spaces) draws no link. They can still differ on a `tone` that is not a
 role name (PHP runs it through `sanitize_html_class()`), a node or a
 non-empty list where the PHP twin takes text, or a float of 1e15 or more
 as text (spelled differently).
+
+### Locked secondary ConfirmButton looks locked (0.29.3)
+
+- WordPress core greys only the text of an `aria-disabled` `.button`
+  (`buttons.css`, `#8a8a8a !important`); its blue border and white fill
+  stay. So `<ConfirmButton variant="secondary" disabled>` looked live next
+  to a locked kit `Button` on the same screen. Now the buttons the kit does
+  not fill -- the secondary trigger and confirm, and the default-size cancel
+  while busy -- take the kit `Button`'s locked look: `--mhmui-neutral-soft`
+  fill, `--mhmui-border-divider` border. The compact cancel keeps its drawn
+  look. CSS only; gate in `tests/Gate/layout.test.js`.
 
 ### Neutral wording in what a WordPress.org ZIP keeps (0.29.2)
 

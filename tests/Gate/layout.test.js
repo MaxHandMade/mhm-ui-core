@@ -959,6 +959,38 @@ describe( 'ConfirmButton wins the cascade against WordPress core buttons', () =>
 			expect( [ sel, cmp > 0 || ( cmp === 0 && later ) ] ).toEqual( [ sel, true ] );
 		}
 	} );
+
+	/**
+	 * Core greys only the text of an aria-disabled .button (buttons.css:224);
+	 * its #2271b1 border and white fill stay. A locked secondary trigger
+	 * therefore looked live next to a locked kit Button (grey fill, divider
+	 * border) on the same screen (Temzilo 1.2.0 review, 2026-11-30). Every
+	 * button the kit does not fill -- the secondary trigger and confirm, and
+	 * the default-size cancel -- takes the kit Button's locked look, and that
+	 * rule outranks core's (0,3,0) :hover / :focus.
+	 */
+	test( 'a locked unfilled button takes the kit Button locked look (0.29.3)', () => {
+		const cases = [
+			[ 'mhmui-confirm--secondary', 'mhmui-confirm__trigger' ],
+			[ 'mhmui-confirm--secondary', 'mhmui-confirm__confirm' ],
+			[ ':not( .mhmui-confirm--compact )', 'mhmui-confirm__cancel' ],
+		];
+		for ( const [ scope, part ] of cases ) {
+			const locked = all.filter(
+				( [ sel, body, at ] ) =>
+					at.length === 0 &&
+					sel.includes( scope ) &&
+					sel.includes( part ) &&
+					sel.includes( 'aria-disabled="true"' ) &&
+					/(^|[;\s])background\s*:\s*var\(\s*--mhmui-neutral-soft\s*\)/.test( body ) &&
+					/(^|[;\s])border-color\s*:\s*var\(\s*--mhmui-border-divider\s*\)/.test( body )
+			);
+			expect( [ scope, part, locked.length ] ).toEqual( [ scope, part, 1 ] );
+			expect(
+				compareSpecificity( specificity( locked[ 0 ][ 0 ] ), CORE_STATE )
+			).toBeGreaterThan( 0 );
+		}
+	} );
 } );
 
 describe( 'ConfirmButton compact size (0.16.0)', () => {
