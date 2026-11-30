@@ -1066,6 +1066,20 @@ h1.mhmui-page-header__title.mhmui-page-header__title {
 .mhmui-confirm.mhmui-confirm--danger button:is( .mhmui-confirm__trigger, .mhmui-confirm__confirm )[aria-disabled="true"] {
 	border-color: var( --mhmui-border );
 }
+/* Core greys only the text of an aria-disabled .button; its blue border
+   stays, so a locked secondary looked live (0.29.3). The buttons the kit
+   does not fill -- secondary trigger and confirm, the default-size cancel --
+   take the kit Button's locked look: grey fill, divider border. Focused,
+   the border stays core's: with the divider grey the focus cue shrank to
+   core's 1px ring. The compact cancel keeps its own drawn look. */
+.mhmui-confirm.mhmui-confirm--secondary button:is( .mhmui-confirm__trigger, .mhmui-confirm__confirm )[aria-disabled="true"],
+.mhmui-confirm:not( .mhmui-confirm--compact ) button.mhmui-confirm__cancel[aria-disabled="true"] {
+	background: var( --mhmui-neutral-soft );
+}
+.mhmui-confirm.mhmui-confirm--secondary button:is( .mhmui-confirm__trigger, .mhmui-confirm__confirm )[aria-disabled="true"]:not( :focus ),
+.mhmui-confirm:not( .mhmui-confirm--compact ) button.mhmui-confirm__cancel[aria-disabled="true"]:not( :focus ) {
+	border-color: var( --mhmui-border-divider );
+}
 
 /* ConfirmButton compact (0.16.0), measured from the approved designs
    (the delete-conversation and delete-message prompts): 36px targets, 44px at
