@@ -8,3 +8,5 @@
 @.claude/memory/hot.md
 @.claude/memory/MEMORY.md
 <!-- /mhm:pencere-karti -->
+
+Before building or changing UI, read DESIGN.md.
