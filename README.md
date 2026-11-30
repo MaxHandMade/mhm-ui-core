@@ -22,7 +22,7 @@ A consuming plugin `require_once`s `vendor/mhm/ui-core/register.php` from its
 main file and registers its own copy:
 
 ```php
-mhmuicore_register( '0.29.3', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.4', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 At `plugins_loaded` priority 0 the highest registered version boots; the rest
@@ -432,7 +432,7 @@ build from.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.29.3', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.4', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 Requiring `bootstrap.php` directly defines `MHMUICORE_VERSION` immediately, which
@@ -1248,6 +1248,30 @@ role name (PHP runs it through `sanitize_html_class()`), a node or a
 non-empty list where the PHP twin takes text, or a float of 1e15 or more
 as text (spelled differently).
 
+### Stacked DetailLayout stops pinning; front StatCard value scales (0.29.4)
+
+- **`DetailLayout`:** the layout is a container (`container: mhmui-detail /
+  inline-size`), and where its columns wrap -- under 800px, main's 420px
+  basis + the 20px gap + the aside's 360px basis -- the aside flows
+  (`position: static`, no viewport cap) at any viewport, not only at 782px
+  and below. Before, an aside placed before main kept pinning there and
+  covered what scrolled under it, and a long aside scrolled inside itself.
+  Two consequences: the layout now has layout containment, so a
+  `position: fixed` element inside it positions against the layout, not the
+  screen -- give an overlay a portal (the kit's Rentiva consumers have none
+  there today); and in a parent that sizes to its content the layout is now
+  as wide as the two columns side by side (800px, capped by the room there)
+  instead of shrinking to its content (115px measured).
+- **Front-end `StatCard` (`front.css`):** the value scales with the card's
+  body between 1rem and 1.75rem (`clamp( 1rem, 13cqi, 1.75rem )`, the body
+  an inline-size container with `--mhmui-card-min` as its intrinsic width,
+  as in admin.css). A fixed 1.75rem pushed "₺1.234.567,89" 25px out of a
+  176px card and split "R$ 1.234.567,89" after its sign; now none of those
+  overflows or splits from 176px up, and the value is 1.75rem from a 240px
+  card (a 232px card, a four-up grid in 720px, measures 26.8px). Measured in
+  Chrome, 2026-11-30.
+- CSS only, served by the loader.
+
 ### Locked secondary ConfirmButton looks locked (0.29.3)
 
 - WordPress core greys only the text of an `aria-disabled` `.button`
@@ -1433,9 +1457,9 @@ as text (spelled differently).
   main stayed sticky and covered what scrolled under it. Above 782px the
   aside still pins and now has `z-index: 1` (2 since 0.29.2), so a table under it does not
   paint over it. A consumer's local `position: static` patch can go.
-- **Known limit:** above 782px the columns also stack when the container is
+- **Known limit (lifted in 0.29.4):** above 782px the columns also stack when the container is
   narrower than about 800px (a folded menu, an AdminShell sidebar); the
-  aside still pins there. `DetailLayout` itself always draws the aside after
+  aside still pinned there. `DetailLayout` itself always draws the aside after
   main, so this only bites hand-written markup that puts the aside first.
 - Served by the loader, so both show without a rebuild.
 

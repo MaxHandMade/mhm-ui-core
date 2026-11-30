@@ -591,6 +591,52 @@ describe( 'vertical rhythm is owned by the page shell (0.14.0)', () => {
 		expect( body ).toMatch( /overflow-y:\s*visible/ );
 	} );
 
+	/** README "Known limit" until 0.29.3: above 782px the columns also stack
+	 * in a container under ~800px (a folded menu, a sidebar), and the aside
+	 * kept pinning there. The layout is a named inline-size container; the
+	 * query's width is exactly where the columns wrap -- main basis + gap +
+	 * aside basis, read from the sheet and the token, so a changed basis or
+	 * --mhmui-space-4 turns this red instead of leaving the pin a few pixels
+	 * off. The query comes after the base aside rule (same selector). */
+	test( 'the aside stops pinning where the columns wrap, at any viewport (0.29.4)', () => {
+		const px = ( s ) => Number( ( s.match( /(\d+(?:\.\d+)?)px/ ) || [] )[ 1 ] );
+		const basis = ( sel ) => px( ( ruleBody( admin, sel ).match( /flex:\s*[\d.]+\s+[\d.]+\s+([^;]+);/ ) || [] )[ 1 ] || '' );
+		const space4 = px( ( admin.match( /--mhmui-space-4:\s*([^;]+);/ ) || [] )[ 1 ] || '' );
+		const wrapAt = basis( '.mhmui-detail-layout__main' ) + space4 + basis( '.mhmui-detail-layout__aside' );
+		expect( wrapAt ).toBe( 800 );
+
+		const layout = ruleBody( admin, '.mhmui-detail-layout' );
+		expect( layout ).toMatch( /container:\s*mhmui-detail\s*\/\s*inline-size/ );
+		expect( layout ).toMatch(
+			/contain-intrinsic-inline-size:\s*calc\(\s*420px\s*\+\s*360px\s*\+\s*var\(\s*--mhmui-space-4\s*\)\s*\)/
+		);
+		expect( layout ).toMatch( /gap:\s*var\(\s*--mhmui-space-4\s*\)/ );
+
+		const queries = [];
+		postcss.parse( admin ).walkAtRules( 'container', ( at ) => {
+			if ( /^mhmui-detail\b/.test( at.params ) ) {
+				queries.push( at );
+			}
+		} );
+		expect( queries.map( ( q ) => q.params.replace( /\s+/g, ' ' ) ) ).toEqual( [
+			`mhmui-detail (width < ${ wrapAt }px)`,
+		] );
+		const inside = [];
+		queries[ 0 ].walkRules( '.mhmui-detail-layout__aside', ( r ) => inside.push( r.toString() ) );
+		expect( inside.length ).toBe( 1 );
+		expect( inside[ 0 ] ).toMatch( /position:\s*static/ );
+		expect( inside[ 0 ] ).toMatch( /max-height:\s*none/ );
+		expect( inside[ 0 ] ).toMatch( /overflow-y:\s*visible/ );
+
+		let baseOffset = null;
+		postcss.parse( admin ).walkRules( '.mhmui-detail-layout__aside', ( r ) => {
+			if ( r.parent.type === 'root' && null === baseOffset ) {
+				baseOffset = r.source.start.offset;
+			}
+		} );
+		expect( queries[ 0 ].source.start.offset ).toBeGreaterThan( baseOffset );
+	} );
+
 	/** Fable 0.27.3: the narrow rule overrides by ORDER (same selector), so a
 	 * move above the base rule would leave the text test green and the
 	 * override dead. And since the table scroll box is positioned, the pinned
@@ -1975,6 +2021,34 @@ describe( 'StatCard keeps a long value inside a narrow card (0.27.5)', () => {
 	test( 'the value scales with the body between 16px and 24px', () => {
 		expect( ruleBody( css, '.mhmui-stat-card__value' ) ).toMatch(
 			/font-size:\s*clamp\(\s*16px,\s*14cqi,\s*24px\s*\)/
+		);
+	} );
+} );
+
+/*
+ * The front-end twin (0.29.4). A fixed 1.75rem value pushed "₺1.234.567,89"
+ * 25px out of a 176px card and split "R$ 1.234.567,89" after its sign
+ * (Chrome, 2026-11-30). The body is an inline-size container with an
+ * intrinsic width, and the value follows it between 1rem and 1.75rem; the
+ * fixed 1.75rem stays first, as the fallback.
+ */
+describe( 'Front StatCard keeps a long value inside a narrow card (0.29.4)', () => {
+	const front = read( 'front.css' );
+
+	test( 'the body is a container that cannot collapse to empty', () => {
+		const body = ruleBody( front, '.mhmui-front .mhmui-stat-card__body' );
+		expect( body ).toMatch( /min-width:\s*0/ );
+		expect( body ).toMatch( /container-type:\s*inline-size/ );
+		expect( body ).toMatch(
+			/contain-intrinsic-inline-size:\s*var\(\s*--mhmui-card-min\s*\)/
+		);
+	} );
+
+	test( 'the value scales between 1rem and 1.75rem, the fixed size first', () => {
+		expect(
+			ruleBody( front, '.mhmui-front .mhmui-stat-card__value' )
+		).toMatch(
+			/font-size:\s*1\.75rem;\s*font-size:\s*clamp\(\s*1rem,\s*13cqi,\s*1\.75rem\s*\)/
 		);
 	} );
 } );

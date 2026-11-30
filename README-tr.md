@@ -216,7 +216,7 @@ da bu tek yanlış cümle yüzünden taşıdı.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.29.3', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.4', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 `bootstrap.php`'yi doğrudan require etmek `MHMUICORE_VERSION`'ı anında tanımlar
@@ -721,7 +721,7 @@ parite kapısı eşitlik arar, uyumluluk değil.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.29.3', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.29.4', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 🔴 Sürüm dizesi **elle yazılır** (kayıt, herhangi bir bootstrap yüklenmeden önce koşar) ve
@@ -1130,6 +1130,30 @@ oluşan `back.label` bağlantı çizmez. Rol adı olmayan bir `tone`'da (PHP onu
 ya da boş olmayan liste verildiğinde, ya da metin olarak 1e15 ve üstü bir
 ondalık sayıda (farklı yazılır) hâlâ ayrışabilirler.
 
+### Yığılan DetailLayout sabitlenmez; ön yüz StatCard değeri ölçeklenir (0.29.4)
+
+- **`DetailLayout`:** düzen bir kapsayıcıdır (`container: mhmui-detail /
+  inline-size`); sütunların alt alta geçtiği yerde -- 800px altında: ana
+  sütunun 420px tabanı + 20px boşluk + yan sütunun 360px tabanı -- yan sütun
+  her görünüm genişliğinde normal akar (`position: static`, görünüm
+  yüksekliği sınırı yok), yalnız 782px ve altında değil. Önceden orada ana
+  sütundan önce konan yan sütun sabit kalıp altından kayanı örtüyor, uzun bir
+  yan sütun kendi içinde kayıyordu. İki sonuç: düzen artık layout
+  containment taşır, yani içindeki `position: fixed` bir öğe ekrana değil
+  düzene göre konumlanır -- açılır pencereye portal verin (kitin Rentiva
+  tüketicilerinde bugün orada yok); içeriğine göre boyutlanan bir
+  ebeveynde düzen artık içeriğine küçülmek yerine (115px ölçüldü) iki
+  sütunun yan yana genişliğini alır (800px, oradaki yerle sınırlı).
+- **Ön yüz `StatCard` (`front.css`):** değer kart gövdesinin genişliğine göre
+  1rem ile 1.75rem arasında ölçeklenir (`clamp( 1rem, 13cqi, 1.75rem )`;
+  gövde, admin.css'teki gibi `--mhmui-card-min` içsel genişlikli bir
+  inline-size kapsayıcı). Sabit 1.75rem, "₺1.234.567,89"u 176px kartın 25px
+  dışına itiyor ve "R$ 1.234.567,89"u simgesinden sonra bölüyordu; artık
+  176px'ten itibaren hiçbiri taşmaz ya da bölünmez, değer 240px karttan
+  itibaren 1.75rem'dir (232px kart -- 720px'te dörtlü ızgara -- 26.8px
+  ölçülür). Chrome'da ölçüldü, 2026-11-30.
+- Yalnız CSS; yükleyici servis eder.
+
 ### Kilitli secondary ConfirmButton kilitli görünür (0.29.3)
 
 - WordPress çekirdeği `aria-disabled` bir `.button`'un yalnız yazısını
@@ -1314,9 +1338,9 @@ ondalık sayıda (farklı yazılır) hâlâ ayrışabilirler.
   782px üstünde yan sütun hâlâ sabitlenir ve artık `z-index: 1` (0.29.2’den beri 2) taşır; altındaki
   tablo onun üstüne boyanmaz. Tüketicinin yerel `position: static` yaması
   kaldırılabilir.
-- **Bilinen sınır:** 782px üstünde de kapsayıcı yaklaşık 800px'ten darsa
+- **Bilinen sınır (0.29.4'te kalktı):** 782px üstünde de kapsayıcı yaklaşık 800px'ten darsa
   (katlanmış menü, AdminShell kenar çubuğu) sütunlar yığılır; yan sütun orada
-  hâlâ sabitlenir. `DetailLayout`'un kendisi yan sütunu her zaman ana sütundan
+  hâlâ sabitleniyordu. `DetailLayout`'un kendisi yan sütunu her zaman ana sütundan
   sonra basar; bu yalnız yan sütunu öne koyan elle yazılmış işaretlemede çıkar.
 - Yükleyici servis eder, yani ikisi de yeniden derlemeden görünür.
 

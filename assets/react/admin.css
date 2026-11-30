@@ -389,8 +389,8 @@
    0.27.5, measured). contain-intrinsic-inline-size gives it --mhmui-card-min
    instead, so such a card is as wide as a 24px value needs. The value: 24px
    from a 172px body up, down to 16px; the fixed 24px stays as the fallback
-   where cqi is unknown. The front-end card (front.css) is not covered: it
-   is a one-column grid with a fixed 1.75rem value. */
+   where cqi is unknown. The front-end card (front.css) does the same since
+   0.29.4, with its own range (1rem to 1.75rem, 13cqi). */
 .mhmui-stat-card__body { flex: 1 1 8rem; min-width: 0; container-type: inline-size; contain-intrinsic-inline-size: var( --mhmui-card-min ); }
 .mhmui-stat-card__label { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; opacity: .9; }
 .mhmui-stat-card__value { margin: 2px 0 0; font-size: 24px; font-size: clamp( 16px, 14cqi, 24px ); font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
@@ -922,6 +922,15 @@ h1.mhmui-page-header__title.mhmui-page-header__title {
 	flex-wrap: wrap;
 	align-items: flex-start;
 	gap: var( --mhmui-space-4 );
+	/* A query container (0.29.4), so the aside can tell when the columns
+	   have wrapped (the @container rule below). Inline-size containment
+	   counts the content as empty in a parent that sizes to its content: the
+	   intrinsic width is the two bases plus the gap, the width at which the
+	   columns sit side by side. Layout containment comes with it: a
+	   position: fixed element inside now positions against this box -- give
+	   an overlay a portal. */
+	container: mhmui-detail / inline-size;
+	contain-intrinsic-inline-size: calc( 420px + 360px + var( --mhmui-space-4 ) );
 }
 .mhmui-detail-layout__main,
 .mhmui-detail-layout__aside {
@@ -951,6 +960,20 @@ h1.mhmui-page-header__title.mhmui-page-header__title {
 }
 /* After the base rule on purpose: same selector, so order is the override. */
 @media ( max-width: 782px ) {
+	.mhmui-detail-layout__aside {
+		position: static;
+		max-height: none;
+		overflow-y: visible;
+	}
+}
+/* Stacked at any viewport (0.29.4): the columns wrap when the container is
+   narrower than main's 420px basis + the gap + the aside's 360px basis
+   (800px with --mhmui-space-4 at 20px). A container query cannot read a
+   custom property, so the 800px is spelled out; layout.test.js derives it
+   from the bases and the token. Until 0.29.3 the aside kept pinning there
+   (a folded admin menu, a sidebar beside the layout): placed before main it
+   covered what scrolled under it, and a long one scrolled inside itself. */
+@container mhmui-detail (width < 800px) {
 	.mhmui-detail-layout__aside {
 		position: static;
 		max-height: none;
