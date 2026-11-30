@@ -607,9 +607,17 @@ describe( 'vertical rhythm is owned by the page shell (0.14.0)', () => {
 
 		const layout = ruleBody( admin, '.mhmui-detail-layout' );
 		expect( layout ).toMatch( /container:\s*mhmui-detail\s*\/\s*inline-size/ );
+		// Not the side-by-side width: the intrinsic size is also the
+		// minimum, and 800px there pushed a 600px parent off the page (Fable
+		// 0.29.4). The aside's basis, and min-width: 0 for flex/grid items.
 		expect( layout ).toMatch(
-			/contain-intrinsic-inline-size:\s*calc\(\s*420px\s*\+\s*360px\s*\+\s*var\(\s*--mhmui-space-4\s*\)\s*\)/
+			new RegExp(
+				'contain-intrinsic-inline-size:\\s*' +
+					basis( '.mhmui-detail-layout__aside' ) +
+					'px\\s*;'
+			)
 		);
+		expect( layout ).toMatch( /min-width:\s*0\s*;/ );
 		expect( layout ).toMatch( /gap:\s*var\(\s*--mhmui-space-4\s*\)/ );
 
 		const queries = [];

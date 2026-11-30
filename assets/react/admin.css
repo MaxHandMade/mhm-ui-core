@@ -924,13 +924,18 @@ h1.mhmui-page-header__title.mhmui-page-header__title {
 	gap: var( --mhmui-space-4 );
 	/* A query container (0.29.4), so the aside can tell when the columns
 	   have wrapped (the @container rule below). Inline-size containment
-	   counts the content as empty in a parent that sizes to its content: the
-	   intrinsic width is the two bases plus the gap, the width at which the
-	   columns sit side by side. Layout containment comes with it: a
-	   position: fixed element inside now positions against this box -- give
-	   an overlay a portal. */
+	   counts the content as empty wherever the layout's own content width is
+	   asked for (a fit-content, inline-block or table-cell parent, a flex or
+	   grid item's minimum). contain-intrinsic-inline-size answers instead,
+	   and it answers for the MINIMUM as well: the two bases plus the gap
+	   (800px) made 800px a floor that pushed a 600px parent off the page
+	   (Fable, 0.29.4 audit). So it is the aside's basis, 360px: such a
+	   parent gets a stacked 360px layout (0.29.3 shrank it to its content,
+	   115px measured), and min-width: 0 lets a flex or grid item go below
+	   it. */
 	container: mhmui-detail / inline-size;
-	contain-intrinsic-inline-size: calc( 420px + 360px + var( --mhmui-space-4 ) );
+	contain-intrinsic-inline-size: 360px;
+	min-width: 0;
 }
 .mhmui-detail-layout__main,
 .mhmui-detail-layout__aside {

@@ -1256,12 +1256,16 @@ as text (spelled differently).
   (`position: static`, no viewport cap) at any viewport, not only at 782px
   and below. Before, an aside placed before main kept pinning there and
   covered what scrolled under it, and a long aside scrolled inside itself.
-  Two consequences: the layout now has layout containment, so a
-  `position: fixed` element inside it positions against the layout, not the
-  screen -- give an overlay a portal (the kit's Rentiva consumers have none
-  there today); and in a parent that sizes to its content the layout is now
-  as wide as the two columns side by side (800px, capped by the room there)
-  instead of shrinking to its content (115px measured).
+  In a parent that asks for the layout's content width (`fit-content`,
+  `inline-block`, a table cell, a flex item that does not grow) the layout is
+  now 360px, the aside's basis, and stacked; 0.29.3 shrank it to its content
+  (115px measured). `min-width: 0` on it lets a flex or grid item shrink
+  below that, so a "sidebar + content" shell never overflows (measured: 600px
+  flex, grid, fit-content, inline-block and table-cell parents, 900px shells
+  with a 240px sidebar). The 800px is the kit's default bases: a consumer
+  that changes a basis (Rentiva Pro's messages screen sets the aside to
+  340px, so its columns wrap at 780px) has a band, 780-799px there, where
+  the columns sit side by side and the aside no longer pins.
 - **Front-end `StatCard` (`front.css`):** the value scales with the card's
   body between 1rem and 1.75rem (`clamp( 1rem, 13cqi, 1.75rem )`, the body
   an inline-size container with `--mhmui-card-min` as its intrinsic width,

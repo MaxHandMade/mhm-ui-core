@@ -1138,12 +1138,17 @@ ondalık sayıda (farklı yazılır) hâlâ ayrışabilirler.
   her görünüm genişliğinde normal akar (`position: static`, görünüm
   yüksekliği sınırı yok), yalnız 782px ve altında değil. Önceden orada ana
   sütundan önce konan yan sütun sabit kalıp altından kayanı örtüyor, uzun bir
-  yan sütun kendi içinde kayıyordu. İki sonuç: düzen artık layout
-  containment taşır, yani içindeki `position: fixed` bir öğe ekrana değil
-  düzene göre konumlanır -- açılır pencereye portal verin (kitin Rentiva
-  tüketicilerinde bugün orada yok); içeriğine göre boyutlanan bir
-  ebeveynde düzen artık içeriğine küçülmek yerine (115px ölçüldü) iki
-  sütunun yan yana genişliğini alır (800px, oradaki yerle sınırlı).
+  yan sütun kendi içinde kayıyordu. Düzenin içerik genişliğini soran bir
+  ebeveynde (`fit-content`, `inline-block`, tablo hücresi, büyümeyen bir
+  flex öğesi) düzen artık 360px'tir, yani yan sütunun tabanı, ve yığılır;
+  0.29.3 onu içeriğine küçültüyordu (115px ölçüldü). Üstündeki
+  `min-width: 0` bir flex ya da grid öğesinin bunun altına inmesine izin
+  verir; "kenar çubuğu + içerik" kabuğu taşmaz (600px flex, grid,
+  fit-content, inline-block ve tablo hücresi ebeveynleri, 240px kenar
+  çubuklu 900px kabuklar ölçüldü). 800px kitin varsayılan tabanlarıdır:
+  bir tabanı değiştiren tüketicide (Rentiva Pro'nun mesajlar ekranı yan
+  sütunu 340px yapar, sütunlar 780px'te alt alta geçer) bir bant kalır --
+  orada 780-799px'te sütunlar yan yanadır ve yan sütun sabitlenmez.
 - **Ön yüz `StatCard` (`front.css`):** değer kart gövdesinin genişliğine göre
   1rem ile 1.75rem arasında ölçeklenir (`clamp( 1rem, 13cqi, 1.75rem )`;
   gövde, admin.css'teki gibi `--mhmui-card-min` içsel genişlikli bir
