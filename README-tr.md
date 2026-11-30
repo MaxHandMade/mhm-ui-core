@@ -1133,12 +1133,12 @@ ondalık sayıda (farklı yazılır) hâlâ ayrışabilirler.
 ### Kilitli secondary ConfirmButton kilitli görünür (0.29.3)
 
 - WordPress çekirdeği `aria-disabled` bir `.button`'un yalnız yazısını
-  griye çevirir (`buttons.css`, `#8a8a8a !important`); mavi çerçevesi ve
-  beyaz zemini kalır. Bu yüzden `<ConfirmButton variant="secondary" disabled>`
+  griye çevirir (`buttons.css`, `#8a8a8a !important`); mavi çerçevesi kalır. Bu yüzden `<ConfirmButton variant="secondary" disabled>`
   aynı ekrandaki kilitli kit `Button`'ının yanında etkin görünüyordu. Artık
   kitin doldurmadığı düğmeler -- secondary tetik ve onay ile varsayılan
-  boydaki iptal (meşgulken) -- kit `Button`'ının kilitli görünüşünü alır:
-  `--mhmui-neutral-soft` zemin, `--mhmui-border-divider` çerçeve. Compact
+  boydaki iptal (kilitli ya da meşgulken) -- kit `Button`'ının kilitli görünüşünü alır:
+  `--mhmui-neutral-soft` zemin, `--mhmui-border-divider` çerçeve (odaktayken
+  çerçeve çekirdeğin mavi odak çerçevesi kalır). Compact
   iptal çizimdeki görünüşünü korur. Yalnız CSS; kapı `tests/Gate/layout.test.js`.
 
 ### WordPress.org ZIP'inde kalan dosyalarda nötr dil (0.29.2)

@@ -1251,13 +1251,12 @@ as text (spelled differently).
 ### Locked secondary ConfirmButton looks locked (0.29.3)
 
 - WordPress core greys only the text of an `aria-disabled` `.button`
-  (`buttons.css`, `#8a8a8a !important`); its blue border and white fill
-  stay. So `<ConfirmButton variant="secondary" disabled>` looked live next
+  (`buttons.css`, `#8a8a8a !important`); its blue border stays. So `<ConfirmButton variant="secondary" disabled>` looked live next
   to a locked kit `Button` on the same screen. Now the buttons the kit does
   not fill -- the secondary trigger and confirm, and the default-size cancel
-  while busy -- take the kit `Button`'s locked look: `--mhmui-neutral-soft`
-  fill, `--mhmui-border-divider` border. The compact cancel keeps its drawn
-  look. CSS only; gate in `tests/Gate/layout.test.js`.
+  when locked or busy -- take the kit `Button`'s locked look: `--mhmui-neutral-soft`
+  fill, `--mhmui-border-divider` border (focused, the border stays core's
+  blue focus border). The compact cancel keeps its drawn look. CSS only; gate in `tests/Gate/layout.test.js`.
 
 ### Neutral wording in what a WordPress.org ZIP keeps (0.29.2)
 

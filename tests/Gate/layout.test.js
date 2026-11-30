@@ -962,12 +962,14 @@ describe( 'ConfirmButton wins the cascade against WordPress core buttons', () =>
 
 	/**
 	 * Core greys only the text of an aria-disabled .button (buttons.css:224);
-	 * its #2271b1 border and white fill stay. A locked secondary trigger
+	 * its blue border stays (fill transparent, see above). A locked secondary trigger
 	 * therefore looked live next to a locked kit Button (grey fill, divider
 	 * border) on the same screen (Temzilo 1.2.0 review, 2026-11-30). Every
 	 * button the kit does not fill -- the secondary trigger and confirm, and
 	 * the default-size cancel -- takes the kit Button's locked look, and that
-	 * rule outranks core's (0,3,0) :hover / :focus.
+	 * rule outranks core's (0,3,0) :hover / :focus. Focused, the border is
+	 * left to core: the divider grey shrank the focus cue to core's 1px
+	 * ring (Fable, 0.29.3 audit).
 	 */
 	test( 'a locked unfilled button takes the kit Button locked look (0.29.3)', () => {
 		const cases = [
@@ -975,20 +977,25 @@ describe( 'ConfirmButton wins the cascade against WordPress core buttons', () =>
 			[ 'mhmui-confirm--secondary', 'mhmui-confirm__confirm' ],
 			[ ':not( .mhmui-confirm--compact )', 'mhmui-confirm__cancel' ],
 		];
-		for ( const [ scope, part ] of cases ) {
-			const locked = all.filter(
+		const find = ( scope, part, decl ) =>
+			all.filter(
 				( [ sel, body, at ] ) =>
 					at.length === 0 &&
 					sel.includes( scope ) &&
 					sel.includes( part ) &&
 					sel.includes( 'aria-disabled="true"' ) &&
-					/(^|[;\s])background\s*:\s*var\(\s*--mhmui-neutral-soft\s*\)/.test( body ) &&
-					/(^|[;\s])border-color\s*:\s*var\(\s*--mhmui-border-divider\s*\)/.test( body )
+					decl.test( body )
 			);
-			expect( [ scope, part, locked.length ] ).toEqual( [ scope, part, 1 ] );
-			expect(
-				compareSpecificity( specificity( locked[ 0 ][ 0 ] ), CORE_STATE )
-			).toBeGreaterThan( 0 );
+		for ( const [ scope, part ] of cases ) {
+			const fill = find( scope, part, /(^|[;\s])background\s*:\s*var\(\s*--mhmui-neutral-soft\s*\)/ );
+			const border = find( scope, part, /(^|[;\s])border-color\s*:\s*var\(\s*--mhmui-border-divider\s*\)/ );
+			expect( [ scope, part, fill.length, border.length ] ).toEqual( [ scope, part, 1, 1 ] );
+			expect( border[ 0 ][ 0 ] ).toContain( ':not( :focus )' );
+			for ( const [ sel ] of [ ...fill, ...border ] ) {
+				expect(
+					compareSpecificity( specificity( sel ), CORE_STATE )
+				).toBeGreaterThan( 0 );
+			}
 		}
 	} );
 } );
