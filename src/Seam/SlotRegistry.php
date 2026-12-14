@@ -211,7 +211,7 @@ final class SlotRegistry {
 		}
 
 		if ( function_exists( 'apply_filters' ) ) {
-			$value = apply_filters( $this->hook_name( $slot ), $value, ...$args ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- the prefix is the product's, validated in the constructor.
+			$value = apply_filters( $this->hook_name( $slot ), $value, ...array_values( $args ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- the prefix is the product's, validated in the constructor.
 		}
 
 		return $value;
@@ -234,7 +234,7 @@ final class SlotRegistry {
 		}
 
 		if ( function_exists( 'do_action' ) ) {
-			do_action( $this->hook_name( $slot ), ...$args ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- the prefix is the product's, validated in the constructor.
+			do_action( $this->hook_name( $slot ), ...array_values( $args ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- the prefix is the product's, validated in the constructor.
 		}
 	}
 
