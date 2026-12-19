@@ -5,6 +5,13 @@ on:
     branches: [ main ]
   push:
     branches: [ main ]
+  # composer.lock is not tracked, so every run resolves the newest dev tools
+  # inside composer.json's ranges. A weekly run turns a tool release that
+  # breaks the checks (as PHPStan 2.4 did, #92) into a red main that week,
+  # instead of a red on whichever unrelated PR touches the package next.
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
