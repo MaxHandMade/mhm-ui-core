@@ -99,14 +99,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
-    # 7.1 is the release the consumers ship against today; the second entry is
-    # the next release while it is a candidate. 7.2 rewrote kses on the HTML API
-    # (on by default in default-filters.php) and changed what a shortcode
-    # attribute receives -- 0.23.6 was measured against RC2 by hand, and only
-    # this entry keeps it measured. Its core is the RC2 tarball, but its test
-    # framework is trunk (later branches/7.2) at HEAD, so this entry is not
-    # pinned the way 7.1 is. When 7.2 ships, the matrix becomes [ '6.6', '7.1', '7.2' ];
-    # when 7.3 reaches beta, add its candidate as the last entry.
+    # 7.2 is the current stable release, 7.1 the one before it. 7.2 rewrote kses
+    # on the HTML API (on by default in default-filters.php) and changed what a
+    # shortcode attribute receives, so both sides of that change stay measured.
+    # When 7.3 reaches beta, add its candidate as the last entry.
     # 6.6 (0.26.0) is the floor the README promises for kses ("every branch the
     # kit renders passes byte for byte on WordPress 6.6+"); before this entry
     # that sentence was measured on 7.1 only. 6.6's esc_attr() also differs
@@ -114,7 +110,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        wp: [ '6.6', '7.1', '7.2-RC2' ]
+        wp: [ '6.6', '7.1', '7.2' ]
 
     services:
       mysql:
