@@ -47,7 +47,7 @@ final class ShortcodeMarkup {
 
 	/**
 	 * A numeric reference, as esc_attr() keeps it, that html_entity_decode()'s
-	 * HTML5 mode leaves encoded but 7.2 kses decodes all the same: a C0
+	 * HTML5 mode leaves encoded but 7.2's release candidates decoded: a C0
 	 * control other than tab and line feed (`&#13;` becomes a carriage
 	 * return), DEL (dropped), and 128-159 (read as Windows-1252, so `&#128;`
 	 * becomes `€`). Matched on esc_attr()'s output: a reference esc_attr()
@@ -59,16 +59,18 @@ final class ShortcodeMarkup {
 	 * Whether a value reaches a shortcode callback as the same text on every
 	 * supported WordPress version, after to_shortcode() and the kses pass post
 	 * content goes through. (The same text, not the same bytes: an apostrophe
-	 * arrives as `&#039;` before 7.2 and raw from 7.2.)
+	 * arrives as `&#039;` before 7.2 and as `&#39;` from 7.2.)
 	 *
 	 * The value is judged as text twice: as written (what versions before 7.2
-	 * see) and with the references esc_attr() keeps decoded (what 7.2's HTML
-	 * API kses makes of post text). A reference esc_attr() neutralises, such
+	 * see) and with the references esc_attr() keeps decoded (what 7.2's release
+	 * candidates made of post text). WordPress 7.2 itself keeps them encoded,
+	 * so the second reading is stricter than it needs; that is deliberate, a
+	 * refusal is the safe side. A reference esc_attr() neutralises, such
 	 * as `&rsqb;`, stays literal in both. It is false when either text holds
 	 * an UNCARRIED character, or a double quote and an apostrophe together
 	 * (an attribute has no escape for its own delimiter), and for text
 	 * esc_attr() empties (invalid UTF-8). Measured with do_shortcode() after
-	 * wp_kses_post() on 7.1 and 7.2-RC2
+	 * wp_kses_post() on 6.6, 7.1 and 7.2
 	 * (tests/Integration/ShortcodeMarkupRoundTripTest.php).
 	 *
 	 * to_shortcode() still writes such a value as before (refusing there would
@@ -108,20 +110,20 @@ final class ShortcodeMarkup {
 	 * A value is double-quoted and esc_attr()'d, byte for byte as before
 	 * 0.23.6, except one that holds a double quote and no apostrophe. An
 	 * encoded &quot; reached the shortcode as that literal entity before
-	 * WordPress 7.2, and 7.2's HTML API kses decodes it in post text, so the
-	 * attribute ended at it. Such a value is single-quoted: its double quotes
+	 * WordPress 7.2, and 7.2's release candidates decoded it in post text, so
+	 * the attribute ended at it. Such a value is single-quoted: its double quotes
 	 * reach the shortcode raw, everything else in esc_attr() form.
 	 *
 	 * The choice is made on the esc_attr()'d string, which is what kses
-	 * sees: a reference that esc_attr() keeps and 7.2 kses decodes to a
-	 * quote (`&quot;`, `&#34;`, `&#x22;`) counts as that quote, and a
+	 * sees: a reference that esc_attr() keeps and that decodes to a quote
+	 * (`&quot;`, `&#34;`, `&#x22;`) counts as that quote, and a
 	 * reference esc_attr() neutralises (`&quot` without its semicolon, as in
 	 * `?a=1&quote=2`, or `&QUOT;`) does not -- those were already safe.
 	 *
-	 * A value holding both quote kinds has no spelling 7.2 kses leaves
-	 * intact -- a shortcode attribute has no escape for its own delimiter --
-	 * and keeps the old double-quoted form, which every version before 7.2
-	 * and every path that skips kses still reads correctly. Refusing here
+	 * A value holding both quote kinds has no spelling that survives a kses
+	 * which decodes references -- a shortcode attribute has no escape for its own delimiter --
+	 * and keeps the old double-quoted form, which every released version
+	 * and every path that skips kses reads correctly. Refusing here
 	 * would turn a title that rendered under 0.23.5 into a fatal on every
 	 * site this copy serves.
 	 *

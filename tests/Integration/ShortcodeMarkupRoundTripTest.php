@@ -49,12 +49,12 @@ final class ShortcodeMarkupRoundTripTest extends WP_UnitTestCase {
 	}
 
 	public function test_an_apostrophe_alone_reaches_the_shortcode_as_one_attribute(): void {
-		// Double-quoted as &#039;: before 7.2 the callback gets the entity,
-		// from 7.2 kses decodes it. Either way the attribute stays whole.
+		// Double-quoted as &#039;: before 7.2 the callback gets that entity,
+		// 7.2 kses rewrites it as &#39;. Either way the attribute stays whole.
 		$atts = $this->received( "it's" );
 
 		self::assertSame( array( 'title', 'next' ), array_keys( $atts ) );
-		self::assertContains( $atts['title'], array( "it's", 'it&#039;s' ) );
+		self::assertContains( $atts['title'], array( 'it&#39;s', 'it&#039;s' ) );
 		self::assertSame( 'tail', $atts['next'] );
 	}
 
@@ -73,7 +73,8 @@ final class ShortcodeMarkupRoundTripTest extends WP_UnitTestCase {
 	}
 
 	public function test_an_encoded_apostrophe_beside_a_double_quote_keeps_the_double_quoted_form(): void {
-		// 7.2 decodes &#039; to ' too, so single quotes would end at it.
+		// 7.2's candidates decoded &#039; to ' too, so single quotes would
+		// have ended at it.
 		self::assertStringStartsWith(
 			'[x a="say &quot;hi&quot; &#039;there"',
 			ShortcodeMarkup::to_shortcode( 'x', array( 'a' => 'say "hi" &#039;there' ) )
@@ -224,12 +225,14 @@ final class ShortcodeMarkupRoundTripTest extends WP_UnitTestCase {
 			&& html_entity_decode( (string) $received['title'], ENT_QUOTES | ENT_HTML5, 'UTF-8' ) === html_entity_decode( esc_attr( $value ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 	}
 
-	public function test_on_7_2_a_value_holding_both_quote_kinds_breaks_and_can_carry_refuses_it(): void {
-		if ( version_compare( get_bloginfo( 'version' ), '7.2-alpha', '<' ) ) {
-			self::markTestSkipped( 'The HTML API kses that decodes quote references arrives in 7.2.' );
-		}
+	/**
+	 * 7.2's release candidates decoded these references in post text and the
+	 * attribute broke; the stable release keeps them encoded (core 4b24943b).
+	 * can_carry() stays on the strict side: refusing them is its contract.
+	 */
+	public function test_values_the_7_2_candidates_broke_arrive_whole_and_stay_refused(): void {
 		foreach ( array( "say \"hi\" it's", 'a &#93; b' ) as $value ) {
-			self::assertFalse( $this->arrives_whole( $value ), wp_json_encode( $value ) );
+			self::assertTrue( $this->arrives_whole( $value ), wp_json_encode( $value ) );
 			self::assertFalse( ShortcodeMarkup::can_carry( $value ), wp_json_encode( $value ) );
 		}
 	}

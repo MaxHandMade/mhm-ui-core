@@ -221,25 +221,27 @@ values cannot reach the shortcode callback whole on every WordPress version.
 `ShortcodeMarkup::can_carry( string $value ): bool` tells you before you write
 post content. It returns false for:
 
-- a `]`: the shortcode ends at it on every version. `&#93;` / `&#x5d;` break
-  it too, because WordPress 7.2's kses decodes them in post text;
-- a double quote AND an apostrophe in the same value: from 7.2 kses decodes
-  both, and an attribute has no escape for its own delimiter (one kind alone
-  is fine);
+- a `]`: the shortcode ends at it on every version. Its references
+  `&#93;` / `&#x5d;` are refused too (see below);
+- a double quote AND an apostrophe in the same value: an attribute has no
+  escape for its own delimiter, so the value is whole only while kses keeps
+  both encoded (one kind alone is fine);
 - a backslash: the attribute parser unescapes it (`\t` arrives as a tab);
 - a NO-BREAK SPACE or ZERO WIDTH SPACE: the parser turns it into a plain
   space, so `10 000 TL` written with a no-break space arrives with a plain one;
 - a control character other than tab and line feed, and a carriage return:
   kses drops them, or (7.2) folds `\r\n` into `\n`;
-- a reference to DEL or to 128-159 (`&#127;`, `&#128;`): 7.2 drops DEL and
-  reads 128-159 as Windows-1252 (`&#128;` arrives as `€`);
+- a reference to DEL or to 128-159 (`&#127;`, `&#128;`): decoded, DEL is
+  dropped and 128-159 are read as Windows-1252 (`&#128;` becomes `€`);
 - invalid UTF-8, which `esc_attr()` empties.
 
 Each rule counts the character's references too (`&#92;`, `&nbsp;`, `&#13;`
-...), because 7.2's kses decodes the references `esc_attr()` keeps; one it
-neutralises, such as `&rsqb;`, arrives literally and is fine.
+...), because 7.2's release candidates decoded the references `esc_attr()`
+keeps; one it neutralises, such as `&rsqb;`, arrives literally and is fine.
+WordPress 7.2 itself keeps those references encoded, so there most of them
+would arrive whole. `can_carry()` still refuses them: it is strict on purpose.
 
-Measured with `do_shortcode()` after `wp_kses_post()` on 7.1 and 7.2-RC2
+Measured with `do_shortcode()` after `wp_kses_post()` on 6.6, 7.1 and 7.2
 (`tests/Integration/ShortcodeMarkupRoundTripTest.php`). `to_shortcode()` itself
 is unchanged, so what you already write keeps its bytes. Refuse the value, or
 store it somewhere other than an attribute. An older copy can still win the
@@ -668,7 +670,7 @@ Custom-property assignment in inline styles is allowed by
 `[a-z0-9]` (0.22.0 tightened this: a leading, trailing or doubled hyphen was
 stripped by kses on WordPress ≤ 6.5, so the kit no longer emits it). A plugin
 filtering `wp_kses_allowed_html` or `safe_style_css` can still strip them.
-The integration suite pins this on every WordPress version CI runs (6.6, 7.1 and the 7.2 candidate, since 0.26.0):
+The integration suite pins this on every WordPress version CI runs (6.6, 7.1 and 7.2):
 `tests/Integration/KitEscapingTest.php`, so a kit change that kses would
 strip fails there first.
 
