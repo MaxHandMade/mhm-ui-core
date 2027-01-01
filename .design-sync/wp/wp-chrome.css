@@ -197,51 +197,6 @@ td > input[type="checkbox"],
 }
 
 input[type="radio"] {
-	border: 1px solid #1e1e1e;
-	border-radius: 2px;
-	background: #fff;
-	color: #1e1e1e;
-	clear: none;
-	cursor: pointer;
-	display: inline-block;
-	line-height: 0;
-	height: 1rem;
-	margin: -0.25rem 0.25rem 0 0;
-	outline: 0;
-	padding: 0 !important;
-	text-align: center;
-	vertical-align: middle;
-	width: 1rem;
-	min-width: 1rem;
-	-webkit-appearance: none;
-	box-shadow: none;
-	transition: 0.05s border-color ease-in-out;
-}
-
-input[type="radio"]:checked + label::before {
-	color: #949494;
-}
-
-.wp-core-ui input[type="reset"]:hover,
-.wp-core-ui input[type="reset"]:active {
-	color: #135e96;
-}
-
-td > input[type="checkbox"],
-.wp-admin p input[type="checkbox"],
-.wp-admin p input[type="radio"] {
-	margin-top: 0;
-}
-
-.wp-admin p label input[type="checkbox"] {
-	margin-top: -4px;
-}
-
-.wp-admin p label input[type="radio"] {
-	margin-top: -2px;
-}
-
-input[type="radio"] {
 	display: inline-flex;
 	border-radius: 50%;
 	margin-right: 0.25rem;
