@@ -19,7 +19,7 @@ export const Group = () => {
 	return (
 		<SettingRow id="closed-days" label="Closed on" help="No pick-up or return on these days." group>
 			{ [ 'Friday', 'Saturday', 'Sunday' ].map( ( day ) => (
-				<label key={ day } style={ { display: 'block' } }>
+				<label key={ day } style={ { display: 'block', margin: '0.35em 0 0.5em' } }>
 					<input type="checkbox" checked={ !! on[ day ] } onChange={ () => setOn( { ...on, [ day ]: ! on[ day ] } ) } /> { day }
 				</label>
 			) ) }
