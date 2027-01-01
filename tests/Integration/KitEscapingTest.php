@@ -92,7 +92,7 @@ final class KitEscapingTest extends WP_UnitTestCase {
 	 * mark and accessible name, the sub line, and the grid's
 	 * `style="--mhmui-columns:N"`.
 	 *
-	 * It measures the WordPress this suite runs on (CI: 6.6, 7.1
+	 * It measures the WordPress this suite runs on (CI: 7.0, 7.1
 	 * and 7.2), with core's default allowlists. The comparison is on the
 	 * markup's meaning, not its spelling: 7.2's HTML API kses re-serialises
 	 * every tag with its attributes in name order (same DOM), so both sides go

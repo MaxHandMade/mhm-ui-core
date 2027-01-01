@@ -103,14 +103,13 @@ jobs:
     # on the HTML API (on by default in default-filters.php) and changed what a
     # shortcode attribute receives, so both sides of that change stay measured.
     # When 7.3 reaches beta, add its candidate as the last entry.
-    # 6.6 (0.26.0) is the floor the README promises for kses ("every branch the
-    # kit renders passes byte for byte on WordPress 6.6+"); before this entry
-    # that sentence was measured on 7.1 only. 6.6's esc_attr() also differs
-    # (it turns `&amp;#93;` into `&#093;`), which can_carry() must answer for.
+    # 7.0 is the floor: the lowest WordPress our plugins accept, and the one the
+    # README promises for kses ("every branch the kit renders passes byte for
+    # byte on WordPress 7.0+").
     strategy:
       fail-fast: false
       matrix:
-        wp: [ '6.6', '7.1', '7.2' ]
+        wp: [ '7.0', '7.1', '7.2' ]
 
     services:
       mysql:

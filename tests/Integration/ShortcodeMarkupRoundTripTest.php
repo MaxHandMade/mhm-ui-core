@@ -175,11 +175,11 @@ final class ShortcodeMarkupRoundTripTest extends WP_UnitTestCase {
 			'https://x.test/?a=1&quote=2', '&quot;q&quot;', '&#039;', '&lt;b&gt;', 'a&#9;b', '&rsqb;', 'a&amp;#93;b', 'a&#34;b', "line\nbreak",
 		);
 
-		// can_carry() answers with the running site's esc_attr(): on 6.6 it turns
-		// `&amp;#93;` into `&#093;` (7.1 keeps it), the callback then reads `]`,
-		// and can_carry() rightly says false there. So the corpus is filtered by
-		// the predicate, and what it refuses is pinned exactly per version: a
-		// regression that refuses one more value must go red too (Fable 0.26.0).
+		// can_carry() answers with the running site's esc_attr(). Every version CI
+		// runs carries the whole corpus; what it refuses is pinned exactly, so a
+		// regression that refuses one value must go red too (Fable 0.26.0). Before
+		// 7.0 esc_attr() turned `&amp;#93;` into `&#093;`, the callback then read
+		// `]`, and can_carry() rightly said false there (measured on 6.6).
 		$refused = array();
 		foreach ( $corpus as $value ) {
 			if ( ! ShortcodeMarkup::can_carry( $value ) ) {
@@ -197,10 +197,7 @@ final class ShortcodeMarkupRoundTripTest extends WP_UnitTestCase {
 			}
 		}
 
-		// Measured: 6.6 refuses it, 7.1 and 7.2-RC2 accept it. The esc_attr()
-		// change lies somewhere between; CI runs no version in that gap.
-		$expected = version_compare( get_bloginfo( 'version' ), '7.0-alpha', '<' ) ? array( 'a&amp;#93;b' ) : array();
-		self::assertSame( $expected, $refused, 'can_carry() refused exactly these on WordPress ' . get_bloginfo( 'version' ) );
+		self::assertSame( array(), $refused, 'can_carry() refused these on WordPress ' . get_bloginfo( 'version' ) );
 	}
 
 	/**
