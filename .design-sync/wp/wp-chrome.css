@@ -37,17 +37,127 @@
 :where(.wp-core-ui.mhmui-admin) a { color: #2271b1; }
 :where(.wp-core-ui.mhmui-admin) a:hover, :where(.wp-core-ui.mhmui-admin) a:active { color: #135e96; }
 
-/* ---- WordPress 7.1.5 core forms.css, checkbox and radio rules verbatim
-   (forms.css:109-116, 126-147, 158-162, 180-188, 190-197, 199-202, 321-333, 1610-1636 (in the 782px block at 1582)). Without them a preview drew the browser's
-   own checkbox (accent-color), so the kit's SelectAll/RowSelect rules --
-   which outrank these in wp-admin -- were never exercised: measured
-   2026-11-26 in Chromium, Firefox and WebKit (mhm-ui-core-dev
-   audits/2026-11-26-kit-cross-engine). Update with the pinned core version. ---- */
+/* ---- WordPress 7.2 core forms.css, verbatim and in core's order: the
+   text-field, select, textarea, checkbox, radio, disabled and width-class
+   rules, then their part of the 782px block. Left out: rules for screens the
+   kit never draws (.form-table, .tablenav, profile, IE). Without the
+   checkbox rules a preview drew the browser's own box, so the kit's
+   SelectAll/RowSelect rules were never exercised (2026-11-26,
+   mhm-ui-core-dev audits/2026-11-26-kit-cross-engine); without the field
+   rules a SettingRow's select and input did the same (2027-01-02).
+   Update with the pinned core version. ---- */
 /* WordPress prints the admin colour scheme's variables inline in the page
    head; forms.css reads --wp-admin-theme-color with no fallback, so the
    shell declares the default scheme's values (the same ones the button
    rules above fall back to). */
 .wp-core-ui.mhmui-admin { --wp-admin-theme-color: #3858e9; --wp-admin-theme-color--rgb: 56, 88, 233; --wp-admin-theme-color-darker-10: #2145e6; --wp-admin-theme-color-darker-20: #183ad6; }
+input,
+select,
+textarea,
+button {
+	box-sizing: border-box;
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+textarea,
+input {
+	font-size: 14px;
+}
+
+textarea {
+	overflow: auto;
+	padding: 8px 12px;
+	/* inherits font size 14px */
+	line-height: 1.42857143; /* 20px */
+	resize: vertical;
+}
+
+input,
+select {
+	margin: 0 1px;
+}
+
+textarea.code {
+	padding: 8px 12px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="color"],
+input[type="date"],
+input[type="datetime"],
+input[type="datetime-local"],
+input[type="email"],
+input[type="month"],
+input[type="number"],
+input[type="search"],
+input[type="tel"],
+input[type="time"],
+input[type="url"],
+input[type="week"],
+select,
+textarea {
+	box-shadow: 0 0 0 transparent;
+	border-radius: 2px;
+	border: 1px solid #949494;
+	background-color: #fff;
+	color: #1e1e1e;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="date"],
+input[type="datetime"],
+input[type="datetime-local"],
+input[type="email"],
+input[type="month"],
+input[type="number"],
+input[type="search"],
+input[type="tel"],
+input[type="time"],
+input[type="url"],
+input[type="week"] {
+	padding: 0 12px;
+	/* inherits font size 14px */
+	min-height: 40px;
+}
+
+select {
+	padding: 0 24px 0 12px;
+	/* inherits font size 14px */
+	line-height: 2.71428571; /* 38px for 40px min-height */
+	min-height: 40px;
+}
+
+::-webkit-datetime-edit {
+	/* inherits font size 14px */
+	line-height: 1.85714286; /* 26px */
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="color"]:focus,
+input[type="date"]:focus,
+input[type="datetime"]:focus,
+input[type="datetime-local"]:focus,
+input[type="email"]:focus,
+input[type="month"]:focus,
+input[type="number"]:focus,
+input[type="search"]:focus,
+input[type="tel"]:focus,
+input[type="time"]:focus,
+input[type="url"]:focus,
+input[type="week"]:focus,
+select:focus,
+textarea:focus {
+	border-color: var(--wp-admin-theme-color);
+	box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--wp-admin-theme-color);
+	/* Only visible in Windows High Contrast mode */
+	outline: 2px solid transparent;
+}
+
 /* Checkbox and radio use outset focus style */
 input[type="checkbox"]:focus,
 input[type="radio"]:focus {
@@ -77,13 +187,21 @@ input[type="radio"] {
 	min-width: 1rem;
 	-webkit-appearance: none;
 	box-shadow: none;
-	transition: .05s border-color ease-in-out;
+	transition: 0.05s border-color ease-in-out;
 }
 
 td > input[type="checkbox"],
 .wp-admin p input[type="checkbox"],
 .wp-admin p input[type="radio"] {
 	margin-top: 0;
+}
+
+input[type="radio"] {
+	display: inline-flex;
+	border-radius: 50%;
+	margin-right: 0.25rem;
+	align-items: center;
+	justify-content: center;
 }
 
 input[type="checkbox"]:checked::before,
@@ -98,8 +216,8 @@ input[type="radio"]:checked::before {
 
 input[type="checkbox"]:checked::before {
 	/* Use the "Yes" SVG Dashicon */
-	content: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2020%27%3E%3Cpath%20d%3D%27M14.83%204.89l1.34.94-5.81%208.38H9.02L5.78%209.67l1.34-1.25%202.57%202.4z%27%20fill%3D%27%23ffffff%27%2F%3E%3C%2Fsvg%3E");
-	content: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2020%27%3E%3Cpath%20d%3D%27M14.83%204.89l1.34.94-5.81%208.38H9.02L5.78%209.67l1.34-1.25%202.57%202.4z%27%20fill%3D%27%23ffffff%27%2F%3E%3C%2Fsvg%3E") / '';
+	content: url(data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2020%27%3E%3Cpath%20d%3D%27M14.83%204.89l1.34.94-5.81%208.38H9.02L5.78%209.67l1.34-1.25%202.57%202.4z%27%20fill%3D%27%23ffffff%27%2F%3E%3C%2Fsvg%3E);
+	content: url(data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2020%27%3E%3Cpath%20d%3D%27M14.83%204.89l1.34.94-5.81%208.38H9.02L5.78%209.67l1.34-1.25%202.57%202.4z%27%20fill%3D%27%23ffffff%27%2F%3E%3C%2Fsvg%3E) / "";
 	margin: -0.1875rem 0 0 -0.25rem;
 	height: 1.3125rem;
 	width: 1.3125rem;
@@ -110,21 +228,197 @@ input[type="checkbox"]:checked {
 	border-color: var(--wp-admin-theme-color);
 }
 
+input[type="radio"]:checked {
+	background: var(--wp-admin-theme-color);
+	border-color: var(--wp-admin-theme-color);
+}
+
+input[type="radio"]:checked::before {
+	content: "";
+	border-radius: 50%;
+	width: 0.5rem; /* 8px */
+	height: 0.5rem; /* 8px */
+	margin: auto;
+	background-color: #fff;
+	/* Only visible in Windows High Contrast mode */
+	outline: 4px solid transparent;
+}
+
+input[type="search"] {
+	-webkit-appearance: textfield;
+}
+
+input[type="search"]::-webkit-search-decoration {
+	display: none;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+	cursor: pointer;
+}
+
+input.readonly,
+input[readonly],
+textarea.readonly,
+textarea[readonly] {
+	background-color: #f0f0f0;
+}
+
+::-webkit-input-placeholder {
+	color: #757575;
+}
+
+::-moz-placeholder {
+	color: #757575;
+}
+
+input:disabled,
+input.disabled,
+select:disabled,
+select.disabled,
+textarea:disabled,
+textarea.disabled {
+	background: #f0f0f0;
+	border-color: #ccc;
+	box-shadow: none;
+	color: #949494;
+}
+
+input[type="file"]:disabled,
+input[type="file"].disabled,
+input[type="file"][aria-disabled="true"],
+input[type="range"]:disabled,
+input[type="range"].disabled,
+input[type="range"][aria-disabled="true"] {
+	background: none;
+	box-shadow: none;
+	cursor: default;
+}
+
 input[type="checkbox"]:disabled,
 input[type="checkbox"].disabled,
 input[type="checkbox"][aria-disabled="true"],
 input[type="radio"]:disabled,
 input[type="radio"].disabled,
 input[type="radio"][aria-disabled="true"],
-input[type="checkbox"]:disabled:checked:before,
-input[type="checkbox"].disabled:checked:before,
-input[type="radio"]:disabled:checked:before,
-input[type="radio"].disabled:checked:before {
+input[type="checkbox"]:disabled:checked::before,
+input[type="checkbox"].disabled:checked::before,
+input[type="radio"]:disabled:checked::before,
+input[type="radio"].disabled:checked::before {
 	opacity: 0.7;
 	cursor: default;
 }
 
+/* Select styles are based on the default button in buttons.css */
+.wp-core-ui select {
+	font-size: 14px;
+	line-height: 2.71428571; /* 38px for 40px min-height */
+	color: #1e1e1e;
+	border-color: #949494;
+	box-shadow: none;
+	border-radius: 2px;
+	padding: 0 24px 0 12px;
+	min-height: 40px;
+	max-width: 25rem;
+	-webkit-appearance: none;
+	/* The SVG is arrow-down-alt2 from Dashicons. */
+	background: #fff url(data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%231e1e1e%22%2F%3E%3C%2Fsvg%3E) no-repeat right 8px top 55%;
+	background-size: 16px 16px;
+	cursor: pointer;
+	vertical-align: middle;
+}
+
+.wp-core-ui select:hover {
+	color: #1e1e1e;
+	border-color: #1e1e1e;
+}
+
+.wp-core-ui select:focus {
+	border-color: var(--wp-admin-theme-color);
+	color: #1e1e1e;
+	box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--wp-admin-theme-color);
+	/* Only visible in Windows High Contrast mode */
+	outline: 2px solid transparent;
+}
+
+.wp-core-ui select:active {
+	border-color: #949494;
+	box-shadow: none;
+}
+
+.wp-core-ui select.disabled,
+.wp-core-ui select:disabled {
+	color: #a7aaad;
+	border-color: #dcdcde;
+	background-color: #f6f7f7;
+	/* The SVG is arrow-down-alt2 from Dashicons. */
+	background-image: url(data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%23a0a5aa%22%2F%3E%3C%2Fsvg%3E);
+	box-shadow: none;
+	text-shadow: 0 1px 0 #fff;
+	cursor: default;
+	transform: none;
+}
+
+@media all and (forced-colors: active) and (prefers-color-scheme: dark) {
+	.wp-core-ui select {
+		background-image: url(data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E);
+	}
+}
+
+.wp-core-ui select[aria-disabled="true"] {
+	cursor: default;
+}
+
+.wp-core-ui select[multiple] {
+	height: auto;
+	padding-right: 8px;
+	background: #fff;
+}
+
+.regular-text {
+	width: 25em;
+}
+
+input.small-text {
+	width: 50px;
+	padding: 0 8px;
+}
+
+label input.small-text {
+	margin-top: -4px;
+}
+
+input[type="number"].small-text {
+	width: 65px;
+	padding-right: 4px;
+}
+
 @media screen and (max-width: 782px) {
+	textarea {
+		-webkit-appearance: none;
+	}
+
+	input[type="text"],
+	input[type="password"],
+	input[type="date"],
+	input[type="datetime"],
+	input[type="datetime-local"],
+	input[type="email"],
+	input[type="month"],
+	input[type="number"],
+	input[type="search"],
+	input[type="tel"],
+	input[type="time"],
+	input[type="url"],
+	input[type="week"] {
+		-webkit-appearance: none;
+		padding: 0 12px;
+		min-height: 40px;
+	}
+
+	::-webkit-datetime-edit {
+		line-height: 1.875; /* 30px */
+	}
+
 	input[type="checkbox"],
 	.widefat th input[type="checkbox"],
 	.widefat thead td input[type="checkbox"],
@@ -138,10 +432,10 @@ input[type="radio"].disabled:checked:before {
 		margin-bottom: 8px;
 	}
 
-	input[type="checkbox"]:checked:before,
-	.widefat th input[type="checkbox"]:before,
-	.widefat thead td input[type="checkbox"]:before,
-	.widefat tfoot td input[type="checkbox"]:before {
+	input[type="checkbox"]:checked::before,
+	.widefat th input[type="checkbox"]::before,
+	.widefat thead td input[type="checkbox"]::before,
+	.widefat tfoot td input[type="checkbox"]::before {
 		width: 1.875rem;
 		height: 1.875rem;
 		margin: -0.1875rem -0.3125rem;
@@ -151,5 +445,38 @@ input[type="radio"].disabled:checked:before {
 	input[type="checkbox"] {
 		height: 1.5625rem;
 		width: 1.5625rem;
+	}
+
+	input[type="radio"]:checked::before {
+		vertical-align: middle;
+		width: 0.5625rem;
+		height: 0.5625rem;
+		margin: 0.4375rem;
+		line-height: 0.76190476;
+	}
+
+	.wp-core-ui select,
+	.wp-admin .form-table select {
+		min-height: 40px;
+		font-size: 16px;
+		line-height: 2.5; /* 40px for 16px font */
+		padding: 0 24px 0 12px;
+	}
+
+	textarea,
+	input {
+		font-size: 16px;
+	}
+
+	input[type="text"].small-text,
+	input[type="search"].small-text,
+	input[type="password"].small-text,
+	input[type="number"].small-text,
+	.form-table input[type="text"].small-text {
+		width: auto;
+		max-width: 4.375em; /* 70px, enough for 4 digits to fit comfortably */
+		display: inline;
+		padding: 3px 6px;
+		margin: 0 3px;
 	}
 }
