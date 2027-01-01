@@ -26,7 +26,8 @@ Target: the Design System artifact in `.design-sync/artifact.json`. First sync 2
   `.design-sync/shell.jsx`, `previews/AdminShell.tsx` shows `page` vs no `page`. It is not in
   `components.json`, so its props live in gen-api.mjs's `LOCAL` table -- a prop added to the
   shell goes there too, or gen-api drops its type on the next run.
-- `wp/wp-chrome.css` also quotes WP 7.1.5 forms.css's checkbox/radio rules and declares the
+- `wp/wp-chrome.css` also quotes WP 7.2 forms.css's field rules (checkbox/radio since 2026-11-26,
+  text inputs/select/textarea/`small-text` since 2027-01-02, for SettingRow) and declares the
   default scheme's `--wp-admin-theme-color*` on the shell (forms.css reads it with no fallback;
   WordPress prints it inline). Before this the cards drew the browser's native checkbox, so the
   kit's SelectAll/RowSelect rules were never exercised (cross-engine audit, 2026-11-26).
@@ -45,7 +46,10 @@ Target: the Design System artifact in `.design-sync/artifact.json`. First sync 2
   finds the converter's import()/fetch code. CI never has them. Delete both after a sync, or
   move them out before `composer check`.
 
-- `wp/wp-chrome.css` quotes WP 7.1.2 core; when the pinned core moves, re-read buttons.css/forms.css.
+- `wp/wp-chrome.css` quotes buttons.css from WP 7.1.2 and forms.css from 7.2; when the pinned core
+  moves, re-read both. buttons.css 7.1.5 -> 7.2 differs only in an invisible outline (1px -> 2px
+  transparent, focus). Source without a site: `docker run --rm --entrypoint cat wordpress:<tag>
+  /usr/src/wordpress/wp-admin/css/forms.css` (buttons.css is in wp-includes/css).
 - Dashicons are 6.5.5's; newer glyphs added to core later are missing.
 - `componentSrcMap` is a hand list: a component added to the barrel is not synced until listed.
 - Previews use English Rentiva-like content; they import only public exports.
