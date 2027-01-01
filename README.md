@@ -241,7 +241,7 @@ keeps; one it neutralises, such as `&rsqb;`, arrives literally and is fine.
 WordPress 7.2 itself keeps those references encoded, so there most of them
 would arrive whole. `can_carry()` still refuses them: it is strict on purpose.
 
-Measured with `do_shortcode()` after `wp_kses_post()` on 6.6, 7.1 and 7.2
+Measured with `do_shortcode()` after `wp_kses_post()` on 7.0, 7.1 and 7.2
 (`tests/Integration/ShortcodeMarkupRoundTripTest.php`). `to_shortcode()` itself
 is unchanged, so what you already write keeps its bytes. Refuse the value, or
 store it somewhere other than an attribute. An older copy can still win the
@@ -664,13 +664,13 @@ escaping at the echo keeps one bar for every tree you ship.
 What `wp_kses_post()` keeps: with core's default allowlists, every branch
 the kit renders (dashicon span, tone/emphasis classes, `aria-hidden`,
 `data-*` hooks, the delta mark and accessible name, the grid's
-`style="--mhmui-columns:N"`) passes byte for byte on **WordPress 6.6+**.
+`style="--mhmui-columns:N"`) passes byte for byte on **WordPress 7.0+**.
 Custom-property assignment in inline styles is allowed by
 `safecss_filter_attr()` since 6.1.0. `data` keys are hyphen-separated runs of
 `[a-z0-9]` (0.22.0 tightened this: a leading, trailing or doubled hyphen was
 stripped by kses on WordPress ≤ 6.5, so the kit no longer emits it). A plugin
 filtering `wp_kses_allowed_html` or `safe_style_css` can still strip them.
-The integration suite pins this on every WordPress version CI runs (6.6, 7.1 and 7.2):
+The integration suite pins this on every WordPress version CI runs (7.0, 7.1 and 7.2):
 `tests/Integration/KitEscapingTest.php`, so a kit change that kses would
 strip fails there first.
 

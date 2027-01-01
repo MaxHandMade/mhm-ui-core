@@ -421,13 +421,13 @@ etmek sevk ettiğiniz her ağaçta tek bir çıta tutar.
 
 `wp_kses_post()`'un koruduğu: çekirdeğin varsayılan izin listeleriyle, kitin çizdiği her dal
 (dashicon span'ı, ton/vurgu sınıfları, `aria-hidden`, `data-*` kancaları, delta işareti ve
-erişilebilir adı, ızgaranın `style="--mhmui-columns:N"`'i) **WordPress 6.6+** üzerinde onu
+erişilebilir adı, ızgaranın `style="--mhmui-columns:N"`'i) **WordPress 7.0+** üzerinde onu
 bayt bayt geçer. Satır içi stilde özel özellik ataması `safecss_filter_attr()` tarafından
 6.1.0'dan beri kabul edilir. `data` anahtarları tire ile ayrılmış `[a-z0-9]` öbekleridir
 (0.22.0'da sıkılaştı: başta, sonda ya da art arda tire WordPress ≤ 6.5'te kses tarafından
 siliniyordu, kit artık bunu üretmez). `wp_kses_allowed_html` ya da `safe_style_css`
 filtreleyen bir eklenti bunları yine silebilir. Entegrasyon takımı bunu CI'ın koştuğu
-her WordPress sürümünde (0.26.0'dan beri 6.6, 7.1 ve 7.2 adayı) sabitler: `tests/Integration/KitEscapingTest.php`; kses'in sileceği
+her WordPress sürümünde (7.0, 7.1 ve 7.2) sabitler: `tests/Integration/KitEscapingTest.php`; kses'in sileceği
 bir kit değişikliği önce orada düşer.
 
 ### Sayfa düzeni (0.11.0+)

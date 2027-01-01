@@ -70,7 +70,7 @@ final class ShortcodeMarkup {
 	 * an UNCARRIED character, or a double quote and an apostrophe together
 	 * (an attribute has no escape for its own delimiter), and for text
 	 * esc_attr() empties (invalid UTF-8). Measured with do_shortcode() after
-	 * wp_kses_post() on 6.6, 7.1 and 7.2
+	 * wp_kses_post() on 7.0, 7.1 and 7.2
 	 * (tests/Integration/ShortcodeMarkupRoundTripTest.php).
 	 *
 	 * to_shortcode() still writes such a value as before (refusing there would
