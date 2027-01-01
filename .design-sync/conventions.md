@@ -69,6 +69,10 @@ For your own glue use the tokens, never raw colours: `var(--mhmui-text)`,
   unbroken value -- e-mail, URL, IBAN -- that may break so the table need not
   scroll; 10em floor; never on a `mhmui-table__num` cell). With `layout="stack"` give every
   other cell a `data-label`. Sortable headers are `SortHeader` + `nextSort`.
+- Settings: one `SettingRow` per setting inside a `Widget`, rows as direct
+  siblings. You render the control: give it the row's `id`, and
+  `aria-describedby="<id>-help"` when there is help. Several controls in one
+  row: `group`.
 - Headings: the page `h1` is WordPress'. Use `PageHeader level={ 1 }` only as
   a page's first block; inside a page use the default `h2`/`h3`.
 

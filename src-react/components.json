@@ -180,5 +180,13 @@
       { "checked": false, "label": "Select Burak Demir" },
       { "checked": true, "label": "Select Burak Demir" }
     ]
+  },
+  "SettingRow": {
+    "interactive": false, "tone_semantics": false,
+    "props": { "id": "string", "label": "string", "help": "string?", "group": "boolean?", "children": "node" },
+    "fixtures": [
+      { "id": "hold-minutes", "label": "Seat hold", "help": "How long a seat waits for payment.", "children": "Control" },
+      { "id": "weekdays", "label": "Days", "group": true, "children": "Controls" }
+    ]
   }
 }

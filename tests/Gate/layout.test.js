@@ -2067,8 +2067,9 @@ describe( 'Front StatCard keeps a long value inside a narrow card (0.29.4)', () 
  * under 16px on focus (WP core sets 16px at <=782px for the same reason).
  * Every rule of the three stylesheets, inside @media/@container too, whose
  * selector targets a text field (input that is not a checkbox, radio, range,
- * button-like or hidden; textarea; select) is read. Today the kit styles no
- * text field (WP core does); the gate keeps a future one honest.
+ * button-like or hidden; textarea; select) is read: today that includes
+ * SettingRow's select and input (0.30.0). A type named inside `:not()` is one
+ * the rule does NOT target, so `:not()` is dropped before NOT_TEXT is tested.
  */
 describe( 'Text fields never under 16px (house rule)', () => {
 	const TEXT_FIELD =
@@ -2076,19 +2077,144 @@ describe( 'Text fields never under 16px (house rule)', () => {
 	const NOT_TEXT =
 		/type=["']?(checkbox|radio|range|submit|button|reset|color|file|hidden|image)/;
 
-	test.each( [ 'admin.css', 'front.css', 'pro.css' ] )(
-		'%s gives no text field a font-size under 16px',
-		( file ) => {
-			const offenders = rules( read( file ) )
-				.filter( ( [ sel ] ) => TEXT_FIELD.test( sel ) && ! NOT_TEXT.test( sel ) )
-				.map( ( [ sel, body ] ) => [ sel, ( body.match( /font-size:\s*([^;]+);/ ) || [] )[ 1 ] ] )
-				.filter( ( [ , size ] ) => size !== undefined )
-				.filter( ( [ , size ] ) => {
-					const px = /^(\d+(?:\.\d+)?)px$/.exec( size.trim() );
-					// A non-px size (em, rem, %, var()) cannot be checked here: flag it.
-					return ! px || parseFloat( px[ 1 ] ) < 16;
-				} );
-			expect( offenders ).toEqual( [] );
+	const SHEETS = [ 'admin.css', 'front.css', 'pro.css' ];
+
+	/**
+	 * [ selector, font-size ] of every text-field rule under 16px. The gate
+	 * and its control below both read through here.
+	 * @param {string} css
+	 * @return {string[][]} The offenders.
+	 */
+	const undersized = ( css ) =>
+		rules( css )
+			.filter(
+				( [ sel ] ) =>
+					TEXT_FIELD.test( sel ) &&
+					// `[^()]*`: the nesting test below keeps this exact.
+					! NOT_TEXT.test( sel.replace( /:not\([^()]*\)/g, '' ) )
+			)
+			.map( ( [ sel, body ] ) => [ sel, ( body.match( /font-size:\s*([^;]+);/ ) || [] )[ 1 ] ] )
+			.filter( ( [ , size ] ) => size !== undefined )
+			.filter( ( [ , size ] ) => {
+				const px = /^(\d+(?:\.\d+)?)px$/.exec( size.trim() );
+				// A non-px size (em, rem, %, var()) cannot be checked here: flag it.
+				return ! px || parseFloat( px[ 1 ] ) < 16;
+			} );
+
+	test.each( SHEETS )( '%s gives no text field a font-size under 16px', ( file ) => {
+		expect( undersized( read( file ) ) ).toEqual( [] );
+	} );
+
+	test( 'control: a type excluded by :not() is still read, a targeted checkbox is not', () => {
+		expect( undersized( '.x input:not( [type="checkbox"] ) { font-size: 13px; }' ) ).toEqual( [
+			[ '.x input:not( [type="checkbox"] )', '13px' ],
+		] );
+		expect( undersized( '.x input[type="checkbox"] { font-size: 13px; }' ) ).toEqual( [] );
+	} );
+
+	test( 'no scanned selector nests parentheses inside :not()', () => {
+		const nested = SHEETS.flatMap( ( file ) => rules( read( file ) ) )
+			.map( ( [ sel ] ) => sel )
+			.filter( ( sel ) => /:not\([^()]*\(/.test( sel ) );
+		expect( nested ).toEqual( [] );
+	} );
+} );
+
+describe( 'SettingRow (0.30.0)', () => {
+	const css = read( 'admin.css' );
+	const ROW = '.mhmui-setting-row';
+	const SELECT = '.mhmui-setting-row .mhmui-setting-row__control select';
+	const INPUT =
+		'.mhmui-setting-row .mhmui-setting-row__control input:not( [type="checkbox"] ):not( [type="radio"] )';
+	const TEXTAREA = '.mhmui-setting-row .mhmui-setting-row__control textarea';
+	const narrow = '}' + mediaBlock( css, '( max-width: 782px )' );
+	const declsAt782 = ( selector ) =>
+		rules( css )
+			.filter(
+				( [ sel, , at ] ) =>
+					sel === selector &&
+					at.join() === '@media ( max-width: 782px )'
+			)
+			.map( ( [ , body ] ) => body )
+			.join( ' ' );
+
+	test( 'two columns, text then a 230px control', () => {
+		const body = ruleBody( css, ROW );
+		expect( body ).toMatch( /display:\s*grid/ );
+		expect( body ).toMatch(
+			/grid-template-columns:\s*minmax\(\s*0,\s*1fr\s*\)\s+230px/
+		);
+		expect( body ).toMatch( /gap:\s*16px/ );
+		expect( body ).toMatch( /padding:\s*12px 0/ );
+	} );
+
+	test( 'the label is only as wide as its text', () => {
+		// A full-width <label> would toggle a checkbox from the empty space.
+		const body = ruleBody( css, `${ ROW }__label` );
+		expect( body ).toMatch( /(?:^|[;{\s])width:\s*fit-content/ );
+		expect( body ).toMatch( /max-width:\s*100%/ );
+	} );
+
+	test( 'a divider under every row but the last', () => {
+		expect( ruleBody( css, `${ ROW }:not( :last-child )` ) ).toMatch(
+			/border-bottom:\s*1px solid var\(\s*--mhmui-border-divider\s*\)/
+		);
+		// No other rule may draw a line on a row, the last one included.
+		const bordered = rules( css )
+			.filter(
+				( [ sel, body ] ) =>
+					/\.mhmui-setting-row(?![\w-])/.test( sel ) &&
+					/border/.test( body )
+			)
+			.map( ( [ sel ] ) => sel );
+		expect( bordered ).toEqual( [ `${ ROW }:not( :last-child )` ] );
+	} );
+
+	test( 'the width cap beats core on a select, and loses to a consumer class on an input', () => {
+		const capped = rules( css )
+			.filter(
+				( [ sel, body ] ) =>
+					sel.includes( 'mhmui-setting-row__control' ) &&
+					/max-width:\s*100%/.test( body )
+			)
+			.map( ( [ sel ] ) => sel );
+		const selects = capped.filter( ( sel ) => /\bselect$/.test( sel ) );
+		const inputs = capped.filter( ( sel ) => /\binput$/.test( sel ) );
+		expect( selects ).toEqual( [ SELECT ] );
+		expect( inputs ).toHaveLength( 1 );
+		const areas = capped.filter( ( sel ) => /\btextarea$/.test( sel ) );
+		expect( areas ).toHaveLength( 1 );
+		expect(
+			compareSpecificity( specificity( areas[ 0 ] ), [ 0, 1, 0 ] )
+		).toBeLessThan( 0 );
+		// Core's `.wp-core-ui select` (0,1,1) sets max-width: 25rem.
+		expect(
+			compareSpecificity( specificity( SELECT ), [ 0, 1, 1 ] )
+		).toBeGreaterThan( 0 );
+		// One class, core's `.small-text` or the consumer's own, must win.
+		expect(
+			compareSpecificity( specificity( inputs[ 0 ] ), [ 0, 1, 0 ] )
+		).toBeLessThan( 0 );
+	} );
+
+	test( 'one column with an 8px gap at 782px and below', () => {
+		const body = ruleBody( narrow, ROW );
+		expect( body ).toMatch(
+			/grid-template-columns:\s*minmax\(\s*0,\s*1fr\s*\)\s*;/
+		);
+		expect( body ).toMatch( /gap:\s*8px/ );
+	} );
+
+	test.each( [ SELECT, INPUT, TEXTAREA ] )(
+		'at 782px and below %s is 44px tall with 16px text, over core',
+		( selector ) => {
+			const body = declsAt782( selector );
+			expect( body ).toMatch( /min-height:\s*44px/ );
+			expect( body ).toMatch( /font-size:\s*16px/ );
+			// Core forms.css: `.wp-core-ui select` / `input[type="text"]`.
+			expect(
+				compareSpecificity( specificity( selector ), [ 0, 1, 1 ] )
+			).toBeGreaterThan( 0 );
 		}
 	);
 } );

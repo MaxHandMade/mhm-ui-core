@@ -22,6 +22,7 @@ src-react/components/Pagination.jsx
 src-react/components/ProLock.jsx
 src-react/components/RowSelect.jsx
 src-react/components/SelectAll.jsx
+src-react/components/SettingRow.jsx
 src-react/components/SortHeader.jsx
 src-react/components/StatCard.jsx
 src-react/components/StatsGrid.jsx
