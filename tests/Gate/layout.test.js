@@ -2067,8 +2067,9 @@ describe( 'Front StatCard keeps a long value inside a narrow card (0.29.4)', () 
  * under 16px on focus (WP core sets 16px at <=782px for the same reason).
  * Every rule of the three stylesheets, inside @media/@container too, whose
  * selector targets a text field (input that is not a checkbox, radio, range,
- * button-like or hidden; textarea; select) is read. Today the kit styles no
- * text field (WP core does); the gate keeps a future one honest.
+ * button-like or hidden; textarea; select) is read: today that includes
+ * SettingRow's select and input (0.30.0). A type named inside `:not()` is one
+ * the rule does NOT target, so `:not()` is dropped before NOT_TEXT is tested.
  */
 describe( 'Text fields never under 16px (house rule)', () => {
 	const TEXT_FIELD =
@@ -2080,7 +2081,8 @@ describe( 'Text fields never under 16px (house rule)', () => {
 		'%s gives no text field a font-size under 16px',
 		( file ) => {
 			const offenders = rules( read( file ) )
-				.filter( ( [ sel ] ) => TEXT_FIELD.test( sel ) && ! NOT_TEXT.test( sel ) )
+				// `[^()]*`: no `:not()` in these sheets nests parentheses.
+				.filter( ( [ sel ] ) => TEXT_FIELD.test( sel ) && ! NOT_TEXT.test( sel.replace( /:not\([^()]*\)/g, '' ) ) )
 				.map( ( [ sel, body ] ) => [ sel, ( body.match( /font-size:\s*([^;]+);/ ) || [] )[ 1 ] ] )
 				.filter( ( [ , size ] ) => size !== undefined )
 				.filter( ( [ , size ] ) => {
@@ -2133,6 +2135,28 @@ describe( 'SettingRow (0.30.0)', () => {
 			)
 			.map( ( [ sel ] ) => sel );
 		expect( bordered ).toEqual( [ `${ ROW }:not( :last-child )` ] );
+	} );
+
+	test( 'the width cap beats core on a select, and loses to a consumer class on an input', () => {
+		const capped = rules( css )
+			.filter(
+				( [ sel, body ] ) =>
+					sel.includes( 'mhmui-setting-row__control' ) &&
+					/max-width:\s*100%/.test( body )
+			)
+			.map( ( [ sel ] ) => sel );
+		const selects = capped.filter( ( sel ) => /\bselect$/.test( sel ) );
+		const inputs = capped.filter( ( sel ) => /\binput$/.test( sel ) );
+		expect( selects ).toEqual( [ SELECT ] );
+		expect( inputs ).toHaveLength( 1 );
+		// Core's `.wp-core-ui select` (0,1,1) sets max-width: 25rem.
+		expect(
+			compareSpecificity( specificity( SELECT ), [ 0, 1, 1 ] )
+		).toBeGreaterThan( 0 );
+		// One class, core's `.small-text` or the consumer's own, must win.
+		expect(
+			compareSpecificity( specificity( inputs[ 0 ] ), [ 0, 1, 0 ] )
+		).toBeLessThan( 0 );
 	} );
 
 	test( 'one column with an 8px gap at 782px and below', () => {

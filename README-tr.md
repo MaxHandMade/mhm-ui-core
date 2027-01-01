@@ -1150,9 +1150,12 @@ ve altında tek sütun. PHP ikizi yok.
   doğrudan kardeş olarak basın. Son satırdan sonra gelen bir şey (bir `Notice`,
   bir kaydet çubuğu) ondan da çizgiyle ayrılır; her satırı ayrı sarmalamak
   çizgileri kaldırır.
-- 782px ve altında denetim sütunundaki `select` ve metin `input`'u 44px
-  yüksekliğinde, 16px yazılıdır. Onay kutuları ve radyo düğmeleri çekirdek
-  boyutunda kalır.
+- 782px ve altında denetim sütunundaki `select` ile onay kutusu ve radyo
+  dışındaki her `input` türü 44px yüksekliğinde, 16px yazılıdır. Onay kutuları
+  ve radyo düğmeleri çekirdek boyutunda kalır.
+- `select` ve `input` denetim sütunundan geniş olmaz. `input` için bu yalnız
+  varsayılandır: kendi genişlik sınırınız ya da çekirdeğin `.small-text`
+  sınıfı onu geçer.
 
 ### Yığılan DetailLayout sabitlenmez; ön yüz StatCard değeri ölçeklenir (0.29.4)
 

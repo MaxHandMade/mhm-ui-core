@@ -1863,10 +1863,14 @@ h1.mhmui-page-header__title.mhmui-page-header__title {
 .mhmui-setting-row__control {
 	min-width: 0;
 }
-/* Core caps a select at 25rem, wider than this column. (0,2,1) beats
-   `.wp-core-ui select` and `input[type="text"]`, both (0,1,1). */
-.mhmui-setting-row .mhmui-setting-row__control select,
-.mhmui-setting-row .mhmui-setting-row__control input {
+/* Core caps a select at 25rem, wider than this column: (0,2,1) beats
+   `.wp-core-ui select` (0,1,1). */
+.mhmui-setting-row .mhmui-setting-row__control select {
+	max-width: 100%;
+}
+/* An input gets a default only, (0,0,1): a width cap from a class, core's
+   `.small-text` or the consumer's own, must win. */
+:where( .mhmui-setting-row__control ) input {
 	max-width: 100%;
 }
 @media ( max-width: 782px ) {

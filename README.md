@@ -1269,8 +1269,12 @@ label and help text on the left, the control (`children`) on the right in a
 - A divider is drawn under every row that is not its parent's last child, so
   render rows as direct siblings. Something after the last row (a `Notice`, a
   save bar) is divided from it too; a wrapper around each row removes the lines.
-- At 782px and below, a `select` and a text `input` in the control column are
-  44px tall with 16px text. Checkboxes and radios keep their core size.
+- At 782px and below, a `select` and every `input` type except checkbox and
+  radio in the control column are 44px tall with 16px text. Checkboxes and
+  radios keep their core size.
+- A `select` or `input` never grows wider than the control column. For an
+  input this is only a default: a width cap of your own, or core's
+  `.small-text`, wins.
 
 ### Stacked DetailLayout stops pinning; front StatCard value scales (0.29.4)
 
