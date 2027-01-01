@@ -2092,3 +2092,67 @@ describe( 'Text fields never under 16px (house rule)', () => {
 		}
 	);
 } );
+
+describe( 'SettingRow (0.30.0)', () => {
+	const css = read( 'admin.css' );
+	const ROW = '.mhmui-setting-row';
+	const SELECT = '.mhmui-setting-row .mhmui-setting-row__control select';
+	const INPUT =
+		'.mhmui-setting-row .mhmui-setting-row__control input:not( [type="checkbox"] ):not( [type="radio"] )';
+	const narrow = '}' + mediaBlock( css, '( max-width: 782px )' );
+	const declsAt782 = ( selector ) =>
+		rules( css )
+			.filter(
+				( [ sel, , at ] ) =>
+					sel === selector &&
+					at.join() === '@media ( max-width: 782px )'
+			)
+			.map( ( [ , body ] ) => body )
+			.join( ' ' );
+
+	test( 'two columns, text then a 230px control', () => {
+		const body = ruleBody( css, ROW );
+		expect( body ).toMatch( /display:\s*grid/ );
+		expect( body ).toMatch(
+			/grid-template-columns:\s*minmax\(\s*0,\s*1fr\s*\)\s+230px/
+		);
+		expect( body ).toMatch( /gap:\s*16px/ );
+		expect( body ).toMatch( /padding:\s*12px 0/ );
+	} );
+
+	test( 'a divider under every row but the last', () => {
+		expect( ruleBody( css, `${ ROW }:not( :last-child )` ) ).toMatch(
+			/border-bottom:\s*1px solid var\(\s*--mhmui-border-divider\s*\)/
+		);
+		// No other rule may draw a line on a row, the last one included.
+		const bordered = rules( css )
+			.filter(
+				( [ sel, body ] ) =>
+					/\.mhmui-setting-row(?![\w-])/.test( sel ) &&
+					/border/.test( body )
+			)
+			.map( ( [ sel ] ) => sel );
+		expect( bordered ).toEqual( [ `${ ROW }:not( :last-child )` ] );
+	} );
+
+	test( 'one column with an 8px gap at 782px and below', () => {
+		const body = ruleBody( narrow, ROW );
+		expect( body ).toMatch(
+			/grid-template-columns:\s*minmax\(\s*0,\s*1fr\s*\)\s*;/
+		);
+		expect( body ).toMatch( /gap:\s*8px/ );
+	} );
+
+	test.each( [ SELECT, INPUT ] )(
+		'at 782px and below %s is 44px tall with 16px text, over core',
+		( selector ) => {
+			const body = declsAt782( selector );
+			expect( body ).toMatch( /min-height:\s*44px/ );
+			expect( body ).toMatch( /font-size:\s*16px/ );
+			// Core forms.css: `.wp-core-ui select` / `input[type="text"]`.
+			expect(
+				compareSpecificity( specificity( selector ), [ 0, 1, 1 ] )
+			).toBeGreaterThan( 0 );
+		}
+	);
+} );

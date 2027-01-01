@@ -62,7 +62,7 @@ const SOURCES = Object.keys( MANIFEST ).map( ( name ) => [
 
 describe( 'every kit class a component emits has a rule', () => {
 	test( 'EMPTY-SET guard: every manifest member was read and emits classes', () => {
-		expect( SOURCES.length ).toBeGreaterThanOrEqual( 18 );
+		expect( SOURCES.length ).toBeGreaterThanOrEqual( 19 );
 		const total = SOURCES.reduce( ( n, [ , src ] ) => n + emitted( src ).literals.size, 0 );
 		expect( total ).toBeGreaterThan( 80 ); // 91 measured 2026-11-26
 	} );

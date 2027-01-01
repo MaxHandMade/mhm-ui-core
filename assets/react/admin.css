@@ -1830,3 +1830,56 @@ h1.mhmui-page-header__title.mhmui-page-header__title {
 :where( .mhmui-table-wrap--no-fit ) .mhmui-table--stack tbody .mhmui-table__actions::before {
 	content: none;
 }
+
+/* SettingRow (0.30.0): one setting, its text beside its control. The divider
+   goes under every row that is not its parent's last child: rows are direct
+   siblings. An element that follows the last row (a notice, a save bar) is
+   therefore divided from it too; a wrapper around each row removes the lines. */
+.mhmui-setting-row {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr ) 230px;
+	align-items: start;
+	gap: 16px;
+	padding: 12px 0;
+}
+.mhmui-setting-row:not( :last-child ) {
+	border-bottom: 1px solid var( --mhmui-border-divider );
+}
+.mhmui-setting-row__text {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.mhmui-setting-row__label {
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	color: var( --mhmui-text );
+}
+.mhmui-setting-row__help {
+	margin: 4px 0 0;
+	font-size: 13px;
+	color: var( --mhmui-text-muted );
+}
+.mhmui-setting-row__control {
+	min-width: 0;
+}
+/* Core caps a select at 25rem, wider than this column. (0,2,1) beats
+   `.wp-core-ui select` and `input[type="text"]`, both (0,1,1). */
+.mhmui-setting-row .mhmui-setting-row__control select,
+.mhmui-setting-row .mhmui-setting-row__control input {
+	max-width: 100%;
+}
+@media ( max-width: 782px ) {
+	.mhmui-setting-row {
+		grid-template-columns: minmax( 0, 1fr );
+		gap: 8px;
+	}
+	.mhmui-setting-row .mhmui-setting-row__control select {
+		min-height: 44px;
+		font-size: 16px;
+	}
+	.mhmui-setting-row .mhmui-setting-row__control input:not( [type="checkbox"] ):not( [type="radio"] ) {
+		min-height: 44px;
+		font-size: 16px;
+	}
+}

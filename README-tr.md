@@ -216,7 +216,7 @@ da bu tek yanlış cümle yüzünden taşıdı.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.29.4', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.30.0', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 `bootstrap.php`'yi doğrudan require etmek `MHMUICORE_VERSION`'ı anında tanımlar
@@ -255,7 +255,7 @@ Eklenti `is_declared()` ile korunsaydı **sessizce ölürdü**, ki o daha kötü
 ### React kiti ve token kaynağı
 
 `src-react/index.js`: `StatCard` · `StatsGrid` · `StatusBadge` · `Pagination` ·
-`ProLock` · `Notice` · `Widget` (+ önceki `ErrorBoundary`, `createApiClient`, `useApi`,
+`ProLock` · `Notice` · `Widget` · `SettingRow` (+ önceki `ErrorBoundary`, `createApiClient`, `useApi`,
 `createFormatter`). **Her dize prop'tur** — paketin text domain'i yok, çeviriyi ürün yapar.
 
 Tek token kaynağı `src-react/tokens.json`: `npm run tokens:build` `assets/react/admin.css`'teki
@@ -721,7 +721,7 @@ parite kapısı eşitlik arar, uyumluluk değil.
 
 ```php
 require_once __DIR__ . '/vendor/mhm/ui-core/register.php';
-mhmuicore_register( '0.29.4', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
+mhmuicore_register( '0.30.0', __DIR__ . '/vendor/mhm/ui-core/bootstrap.php' );
 ```
 
 🔴 Sürüm dizesi **elle yazılır** (kayıt, herhangi bir bootstrap yüklenmeden önce koşar) ve
@@ -1129,6 +1129,30 @@ oluşan `back.label` bağlantı çizmez. Rol adı olmayan bir `tone`'da (PHP onu
 `sanitize_html_class()`'tan geçirir), PHP ikizinin metin beklediği yerde düğüm
 ya da boş olmayan liste verildiğinde, ya da metin olarak 1e15 ve üstü bir
 ondalık sayıda (farklı yazılır) hâlâ ayrışabilirler.
+
+### SettingRow (0.30.0)
+
+`<SettingRow id label help? group?>` bir ayar ekranının tek ayarını çizer:
+solda etiket ve açıklama, sağda 230px'lik sütunda denetim (`children`); 782px
+ve altında tek sütun. PHP ikizi yok.
+
+| Prop | |
+|---|---|
+| `id` | Zorunlu. Denetimin kimliği; etiketinki `${ id }-label`, açıklamanınki `${ id }-help`. |
+| `label` | Zorunlu, çevirisini tüketici yapar. |
+| `help` | İsteğe bağlı; boşsa paragraf çizilmez. |
+| `group` | Birden çok denetimden oluşan ayar için: `<label>` yok; satır, adını etiketten, açıklamasını yardım metninden alan bir `role="group"` olur. |
+
+- Denetimi tüketici çizer. Ona `id`'yi, açıklama varsa
+  `aria-describedby="<id>-help"` değerini verin: satır çocuklarına dokunmaz.
+  `group` kullanırken her denetimi kendiniz adlandırın.
+- Üst öğesinin son çocuğu olmayan her satırın altına çizgi çekilir; satırları
+  doğrudan kardeş olarak basın. Son satırdan sonra gelen bir şey (bir `Notice`,
+  bir kaydet çubuğu) ondan da çizgiyle ayrılır; her satırı ayrı sarmalamak
+  çizgileri kaldırır.
+- 782px ve altında denetim sütunundaki `select` ve metin `input`'u 44px
+  yüksekliğinde, 16px yazılıdır. Onay kutuları ve radyo düğmeleri çekirdek
+  boyutunda kalır.
 
 ### Yığılan DetailLayout sabitlenmez; ön yüz StatCard değeri ölçeklenir (0.29.4)
 

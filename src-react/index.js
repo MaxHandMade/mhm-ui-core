@@ -23,6 +23,7 @@ export { default as DataTable } from './components/DataTable';
 export { default as SortHeader } from './components/SortHeader';
 export { default as SelectAll } from './components/SelectAll';
 export { default as RowSelect } from './components/RowSelect';
+export { default as SettingRow } from './components/SettingRow';
 
 // Table helpers (0.19.0). NAMED exports on purpose, like registerIcons below:
 // the manifest gate counts `export { default as X }` to find components, and a
