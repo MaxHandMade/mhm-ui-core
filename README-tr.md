@@ -255,8 +255,10 @@ Eklenti `is_declared()` ile korunsaydı **sessizce ölürdü**, ki o daha kötü
 ### React kiti ve token kaynağı
 
 `src-react/index.js`: `StatCard` · `StatsGrid` · `StatusBadge` · `Pagination` ·
-`ProLock` · `Notice` · `Widget` · `SettingRow` (+ önceki `ErrorBoundary`, `createApiClient`, `useApi`,
-`createFormatter`). **Her dize prop'tur** — paketin text domain'i yok, çeviriyi ürün yapar.
+`ProLock` · `Notice` · `Widget` · `Tabs` · `PageHeader` · `DetailList` ·
+`DetailLayout` · `ConfirmButton` · `Button` · `DataTable` · `SortHeader` ·
+`SelectAll` · `RowSelect` · `SettingRow` (+ önceki `ErrorBoundary`,
+`createApiClient`, `useApi`, `createFormatter`). **Her dize prop'tur** — paketin text domain'i yok, çeviriyi ürün yapar.
 
 Tek token kaynağı `src-react/tokens.json`: `npm run tokens:build` `assets/react/admin.css`'teki
 `--mhmui-*` bloğunu yeniden üretir, `npm run tokens:check` CI'da sürüklenmeyi kırmızı yapar.
@@ -1136,9 +1138,13 @@ ondalık sayıda (farklı yazılır) hâlâ ayrışabilirler.
 solda etiket ve açıklama, sağda 230px'lik sütunda denetim (`children`); 782px
 ve altında tek sütun. PHP ikizi yok.
 
+Tek sütuna geçiş kapsayıcıya değil görünüm genişliğine bakar: 782px üstünde
+denetim sütunu, kart ne kadar dar olursa olsun 230px kalır; satırı orada
+yaklaşık 480px ve daha geniş kartlarda kullanın.
+
 | Prop | |
 |---|---|
-| `id` | Zorunlu. Denetimin kimliği; etiketinki `${ id }-label`, açıklamanınki `${ id }-help`. |
+| `id` | Zorunlu. Denetimin kimliği; etiketinki `${ id }-label`, açıklamanınki `${ id }-help`. `group` ile hiçbir öğeyi adlandırmaz, yalnız bu önektir. |
 | `label` | Zorunlu, çevirisini tüketici yapar. |
 | `help` | İsteğe bağlı; boşsa paragraf çizilmez. |
 | `group` | Birden çok denetimden oluşan ayar için: `<label>` yok; satır, adını etiketten, açıklamasını yardım metninden alan bir `role="group"` olur. |
@@ -1150,12 +1156,12 @@ ve altında tek sütun. PHP ikizi yok.
   doğrudan kardeş olarak basın. Son satırdan sonra gelen bir şey (bir `Notice`,
   bir kaydet çubuğu) ondan da çizgiyle ayrılır; her satırı ayrı sarmalamak
   çizgileri kaldırır.
-- 782px ve altında denetim sütunundaki `select` ile onay kutusu ve radyo
-  dışındaki her `input` türü 44px yüksekliğinde, 16px yazılıdır. Onay kutuları
-  ve radyo düğmeleri çekirdek boyutunda kalır.
-- `select` ve `input` denetim sütunundan geniş olmaz. `input` için bu yalnız
-  varsayılandır: kendi genişlik sınırınız ya da çekirdeğin `.small-text`
-  sınıfı onu geçer.
+- 782px ve altında denetim sütunundaki `select`, `textarea` ile onay kutusu ve
+  radyo dışındaki her `input` türü en az 44px yüksekliğinde, 16px yazılıdır.
+  Onay kutuları ve radyo düğmeleri çekirdek boyutunda kalır.
+- `select`, `input` ve `textarea` denetim sütunundan geniş olmaz. `input` ve
+  `textarea` için bu yalnız varsayılandır: kendi genişlik sınırınız ya da
+  çekirdeğin `.small-text` sınıfı onu geçer.
 
 ### Yığılan DetailLayout sabitlenmez; ön yüz StatCard değeri ölçeklenir (0.29.4)
 

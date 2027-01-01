@@ -483,8 +483,9 @@ stops being visible.
 
 `src-react/index.js` exports `StatCard`, `StatsGrid`, `StatusBadge`,
 `Pagination`, `ProLock`, `Notice`, `Widget`, `Tabs`, `PageHeader`, `DetailList`,
-`DetailLayout`, `ConfirmButton`, `SettingRow`, `ErrorBoundary`,
-`createApiClient`, `useApi`, `createFormatter` and `tokens`. Every string is a prop: this package
+`DetailLayout`, `ConfirmButton`, `Button`, `DataTable`, `SortHeader`,
+`SelectAll`, `RowSelect`, `SettingRow`, `ErrorBoundary`, `createApiClient`,
+`useApi`, `createFormatter` and `tokens`. Every string is a prop: this package
 has no text domain. `src-react/tokens.json` is the single token source;
 `npm run tokens:build` regenerates the `--mhmui-*` block in
 `assets/react/admin.css`, and `npm run tokens:check` fails CI on drift.
@@ -1256,9 +1257,13 @@ as text (spelled differently).
 label and help text on the left, the control (`children`) on the right in a
 230px column, and one column at 782px and below. It has no PHP twin.
 
+The switch to one column follows the viewport, not the container: above 782px
+the control column stays 230px however narrow the card, so use the row in cards
+about 480px or wider there.
+
 | Prop | |
 |---|---|
-| `id` | Required. The control's id; the label is `${ id }-label`, the help `${ id }-help`. |
+| `id` | Required. The control's id; the label is `${ id }-label`, the help `${ id }-help`. With `group` it names no element and is only that prefix. |
 | `label` | Required, consumer-translated. |
 | `help` | Optional; no paragraph when empty. |
 | `group` | For a setting made of several controls: no `<label>`; the row is a `role="group"` named by the label and described by the help. |
@@ -1269,12 +1274,12 @@ label and help text on the left, the control (`children`) on the right in a
 - A divider is drawn under every row that is not its parent's last child, so
   render rows as direct siblings. Something after the last row (a `Notice`, a
   save bar) is divided from it too; a wrapper around each row removes the lines.
-- At 782px and below, a `select` and every `input` type except checkbox and
-  radio in the control column are 44px tall with 16px text. Checkboxes and
-  radios keep their core size.
-- A `select` or `input` never grows wider than the control column. For an
-  input this is only a default: a width cap of your own, or core's
-  `.small-text`, wins.
+- At 782px and below, a `select`, a `textarea` and every `input` type except
+  checkbox and radio in the control column are at least 44px tall with 16px
+  text. Checkboxes and radios keep their core size.
+- A `select`, `input` or `textarea` never grows wider than the control column.
+  For an `input` or `textarea` this is only a default: a width cap of your own,
+  or core's `.small-text`, wins.
 
 ### Stacked DetailLayout stops pinning; front StatCard value scales (0.29.4)
 

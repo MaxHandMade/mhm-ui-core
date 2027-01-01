@@ -1849,8 +1849,12 @@ h1.mhmui-page-header__title.mhmui-page-header__title {
 	min-width: 0;
 	overflow-wrap: anywhere;
 }
+/* Only as wide as its text: a click beside a full-width <label> would still
+   toggle its checkbox. */
 .mhmui-setting-row__label {
 	display: block;
+	width: fit-content;
+	max-width: 100%;
 	font-size: 14px;
 	font-weight: 600;
 	color: var( --mhmui-text );
@@ -1868,9 +1872,10 @@ h1.mhmui-page-header__title.mhmui-page-header__title {
 .mhmui-setting-row .mhmui-setting-row__control select {
 	max-width: 100%;
 }
-/* An input gets a default only, (0,0,1): a width cap from a class, core's
-   `.small-text` or the consumer's own, must win. */
-:where( .mhmui-setting-row__control ) input {
+/* An input or textarea gets a default only, (0,0,1): a width cap from a class,
+   core's `.small-text` or the consumer's own, must win. */
+:where( .mhmui-setting-row__control ) input,
+:where( .mhmui-setting-row__control ) textarea {
 	max-width: 100%;
 }
 @media ( max-width: 782px ) {
@@ -1878,7 +1883,8 @@ h1.mhmui-page-header__title.mhmui-page-header__title {
 		grid-template-columns: minmax( 0, 1fr );
 		gap: 8px;
 	}
-	.mhmui-setting-row .mhmui-setting-row__control select {
+	.mhmui-setting-row .mhmui-setting-row__control select,
+	.mhmui-setting-row .mhmui-setting-row__control textarea {
 		min-height: 44px;
 		font-size: 16px;
 	}
