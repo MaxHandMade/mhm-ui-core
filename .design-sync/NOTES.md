@@ -12,7 +12,7 @@ Target: the Design System artifact in `.design-sync/artifact.json`. First sync 2
   config.json) and `.design-sync/.cache/docs/<Name>.md` (`docsDir`) from `src-react/components.json`
   + each component's JSDoc. RUN IT BEFORE EVERY BUILD. Manifest fixtures are NOT used as examples:
   many are deliberate bad inputs for the package's gates (`tone: "purple"`, `icon: "%41"`).
-- `componentSrcMap` lists the 18 components by path (no .d.ts to discover them from). A new
+- `componentSrcMap` lists the 19 components by path (no .d.ts to discover them from). A new
   component in `src-react/index.js` must be added there.
 - Tokens live on `.mhmui-admin`, and Button/ConfirmButton/Pagination ride on WordPress core's
   `.button`. `.design-sync/shell.jsx` (extraEntries) exports `AdminShell` = `wp-core-ui mhmui-admin`
